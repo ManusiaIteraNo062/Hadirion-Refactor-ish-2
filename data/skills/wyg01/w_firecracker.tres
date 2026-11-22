@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="Skill" format=3]
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://d2oj78ukhjmwu"]
 
-[ext_resource type="Script" path="res://scripts/data/move.gd" id="1_27pi6"]
-[ext_resource type="Script" path="res://scripts/data/status_application.gd" id="2_ui7wh"]
-[ext_resource type="Script" path="res://scripts/data/skill.gd" id="3_sv2pt"]
+[ext_resource type="Script" uid="uid://4xgi717k5nhv" path="res://scripts/data/move.gd" id="1_27pi6"]
+[ext_resource type="Script" uid="uid://cq4hf5fa0gfoj" path="res://scripts/data/status_application.gd" id="2_ui7wh"]
+[ext_resource type="Script" uid="uid://bbtkgrdsj2rct" path="res://scripts/data/skill.gd" id="3_sv2pt"]
+[ext_resource type="PackedScene" uid="uid://c6i5ajyf583ap" path="res://scenes/vfx/alterations/wyg01/cluster_bomb.tscn" id="4_ui7wh"]
 
 [sub_resource type="Resource" id="Resource_xro6b"]
 script = ExtResource("1_27pi6")
@@ -28,3 +29,4 @@ summary = "Menembakkan Cluster Rocket yang menghujani area dua kali."
 formula = "Damage = 15 + (Capability / 5), sebanyak 2 kali ke semua musuh."
 moves = Array[ExtResource("1_27pi6")]([SubResource("Resource_xro6b")])
 sort_order = 19
+vfx_hit = ExtResource("4_ui7wh")

@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="Skill" format=3]
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://2pitsf7rf68m"]
 
-[ext_resource type="Script" path="res://scripts/data/move.gd" id="1_osoho"]
-[ext_resource type="Script" path="res://scripts/data/status_application.gd" id="2_2teoi"]
-[ext_resource type="Script" path="res://scripts/data/skill.gd" id="3_xcof1"]
+[ext_resource type="Script" uid="uid://4xgi717k5nhv" path="res://scripts/data/move.gd" id="1_osoho"]
+[ext_resource type="Script" uid="uid://cq4hf5fa0gfoj" path="res://scripts/data/status_application.gd" id="2_2teoi"]
+[ext_resource type="Script" uid="uid://bbtkgrdsj2rct" path="res://scripts/data/skill.gd" id="3_xcof1"]
+[ext_resource type="PackedScene" uid="uid://dy5tpc58bdx7o" path="res://scenes/vfx/alterations/wyg01/regen_aura.tscn" id="4_2teoi"]
 
 [sub_resource type="Resource" id="Resource_s25if"]
 script = ExtResource("1_osoho")
@@ -27,3 +28,4 @@ summary = "Melepaskan nanobot medis yang menyembuhkan satu anggota tim."
 formula = "Pulih = 20% HP maksimal target."
 moves = Array[ExtResource("1_osoho")]([SubResource("Resource_s25if")])
 sort_order = 16
+vfx_hit = ExtResource("4_2teoi")

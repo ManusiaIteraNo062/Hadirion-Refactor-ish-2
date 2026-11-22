@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5qxwve2tstaf"
-path="res://.godot/imported/spellcast.png-08f6a086d1b02daf10be08e05d9afd06.ctex"
+uid="uid://c060nhc12fhas"
+path="res://.godot/imported/arrow_impact.png-a8da06df96a2c6f529926a3834c7fd68.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/wyg01/spellcast.png"
-dest_files=["res://.godot/imported/spellcast.png-08f6a086d1b02daf10be08e05d9afd06.ctex"]
+source_file="res://assets/vfx/alterations/wyg01/arrow_impact.png"
+dest_files=["res://.godot/imported/arrow_impact.png-a8da06df96a2c6f529926a3834c7fd68.ctex"]
 
 [params]
 

@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="Skill" format=3]
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://hfnmms7ukssp"]
 
-[ext_resource type="Script" path="res://scripts/data/move.gd" id="1_w8x6d"]
-[ext_resource type="Script" path="res://scripts/data/status_application.gd" id="2_ow0ft"]
-[ext_resource type="Script" path="res://scripts/data/skill.gd" id="3_bb540"]
+[ext_resource type="Script" uid="uid://4xgi717k5nhv" path="res://scripts/data/move.gd" id="1_w8x6d"]
+[ext_resource type="Script" uid="uid://cq4hf5fa0gfoj" path="res://scripts/data/status_application.gd" id="2_ow0ft"]
+[ext_resource type="Script" uid="uid://bbtkgrdsj2rct" path="res://scripts/data/skill.gd" id="3_bb540"]
+[ext_resource type="PackedScene" uid="uid://cxrlq4yifjk4y" path="res://scenes/vfx/alterations/dean/ground_slam.tscn" id="4_ow0ft"]
 
 [sub_resource type="Resource" id="Resource_j2hym"]
 script = ExtResource("1_w8x6d")
@@ -26,3 +27,4 @@ summary = "Membuat ledakan rantai dari bawah tanah ke semua musuh."
 formula = "Damage = 25 + (Capability x 3) ke semua musuh."
 moves = Array[ExtResource("1_w8x6d")]([SubResource("Resource_j2hym")])
 sort_order = 11
+vfx_hit = ExtResource("4_ow0ft")

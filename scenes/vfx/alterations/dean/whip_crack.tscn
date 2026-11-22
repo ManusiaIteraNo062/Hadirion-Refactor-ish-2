@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://q5w771w2s421"]
+
+[ext_resource type="Texture2D" uid="uid://dafbo4acq2vqo" path="res://assets/vfx/alterations/dean/whip_crack.png" id="1_6wkq0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mjri1"]
+atlas = ExtResource("1_6wkq0")
+region = Rect2(0, 0, 96, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ucx6j"]
+atlas = ExtResource("1_6wkq0")
+region = Rect2(96, 0, 96, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dkarn"]
+atlas = ExtResource("1_6wkq0")
+region = Rect2(192, 0, 96, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dafqg"]
+atlas = ExtResource("1_6wkq0")
+region = Rect2(288, 0, 96, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d12fx"]
+atlas = ExtResource("1_6wkq0")
+region = Rect2(384, 0, 96, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5rqgc"]
+atlas = ExtResource("1_6wkq0")
+region = Rect2(480, 0, 96, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jeo8a"]
+atlas = ExtResource("1_6wkq0")
+region = Rect2(576, 0, 96, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vuxri"]
+atlas = ExtResource("1_6wkq0")
+region = Rect2(672, 0, 96, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_htemk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mjri1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ucx6j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dkarn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dafqg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d12fx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5rqgc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jeo8a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vuxri")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 16.7
+}]
+
+[node name="WhipCrack" type="AnimatedSprite2D" unique_id=887398264]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_htemk")
+frame = 7
+frame_progress = 1.0
+offset = Vector2(-33, -2)

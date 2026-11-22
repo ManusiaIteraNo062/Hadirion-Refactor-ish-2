@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://6cr6ftsoirgh"]
+
+[ext_resource type="Texture2D" uid="uid://cklcevjjs5cb7" path="res://assets/vfx/alterations/wyg01/mana_pickup.png" id="1_85sw0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5o12t"]
+atlas = ExtResource("1_85sw0")
+region = Rect2(0, 0, 44, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j5dqt"]
+atlas = ExtResource("1_85sw0")
+region = Rect2(44, 0, 44, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rq1r0"]
+atlas = ExtResource("1_85sw0")
+region = Rect2(88, 0, 44, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w807i"]
+atlas = ExtResource("1_85sw0")
+region = Rect2(132, 0, 44, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g01t8"]
+atlas = ExtResource("1_85sw0")
+region = Rect2(176, 0, 44, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g8xoc"]
+atlas = ExtResource("1_85sw0")
+region = Rect2(220, 0, 44, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ccvoi"]
+atlas = ExtResource("1_85sw0")
+region = Rect2(264, 0, 44, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cbbid"]
+atlas = ExtResource("1_85sw0")
+region = Rect2(308, 0, 44, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yirbb"]
+atlas = ExtResource("1_85sw0")
+region = Rect2(0, 44, 44, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_waie3"]
+atlas = ExtResource("1_85sw0")
+region = Rect2(44, 44, 44, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_18qbq"]
+atlas = ExtResource("1_85sw0")
+region = Rect2(88, 44, 44, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ksepb"]
+atlas = ExtResource("1_85sw0")
+region = Rect2(132, 44, 44, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1xptd"]
+atlas = ExtResource("1_85sw0")
+region = Rect2(176, 44, 44, 44)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_htemk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5o12t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j5dqt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rq1r0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w807i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g01t8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g8xoc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ccvoi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cbbid")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yirbb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_waie3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_18qbq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ksepb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1xptd")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 16.7
+}]
+
+[node name="ManaPickup" type="AnimatedSprite2D" unique_id=961167768]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_htemk")
+frame = 12
+frame_progress = 1.0

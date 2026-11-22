@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="Skill" format=3]
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://cvwngo1fgwag5"]
 
-[ext_resource type="Script" path="res://scripts/data/move.gd" id="1_f60lb"]
-[ext_resource type="Script" path="res://scripts/data/status_application.gd" id="2_poc1x"]
-[ext_resource type="Script" path="res://scripts/data/skill.gd" id="3_35e65"]
+[ext_resource type="Script" uid="uid://4xgi717k5nhv" path="res://scripts/data/move.gd" id="1_f60lb"]
+[ext_resource type="Script" uid="uid://cq4hf5fa0gfoj" path="res://scripts/data/status_application.gd" id="2_poc1x"]
+[ext_resource type="Script" uid="uid://bbtkgrdsj2rct" path="res://scripts/data/skill.gd" id="3_35e65"]
+[ext_resource type="PackedScene" uid="uid://6cr6ftsoirgh" path="res://scenes/vfx/alterations/wyg01/mana_pickup.tscn" id="4_poc1x"]
 
 [sub_resource type="Resource" id="Resource_t7h6b"]
 script = ExtResource("1_f60lb")
@@ -26,3 +27,4 @@ summary = "Mengalirkan energi cadangan ke seluruh tim lewat modul booster."
 formula = "+1 Energy untuk semua anggota tim (termasuk pemakai)."
 moves = Array[ExtResource("1_f60lb")]([SubResource("Resource_t7h6b")])
 sort_order = 17
+vfx_hit = ExtResource("4_poc1x")

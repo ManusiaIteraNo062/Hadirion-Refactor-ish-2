@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="Skill" format=3]
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://vbtlopwdlpkl"]
 
-[ext_resource type="Script" path="res://scripts/data/move.gd" id="1_ob14c"]
-[ext_resource type="Script" path="res://scripts/data/status_application.gd" id="2_cms8w"]
-[ext_resource type="Script" path="res://scripts/data/skill.gd" id="3_556vn"]
+[ext_resource type="Script" uid="uid://4xgi717k5nhv" path="res://scripts/data/move.gd" id="1_ob14c"]
+[ext_resource type="Script" uid="uid://cq4hf5fa0gfoj" path="res://scripts/data/status_application.gd" id="2_cms8w"]
+[ext_resource type="Script" uid="uid://bbtkgrdsj2rct" path="res://scripts/data/skill.gd" id="3_556vn"]
+[ext_resource type="PackedScene" uid="uid://q5w771w2s421" path="res://scenes/vfx/alterations/dean/whip_crack.tscn" id="4_cms8w"]
 
 [sub_resource type="Resource" id="Resource_b2sep"]
 script = ExtResource("1_ob14c")
@@ -25,3 +26,4 @@ summary = "Melilitkan rantai ke satu musuh, menghantamnya, lalu mengikatnya dala
 formula = "Damage = Strength, lalu Stun target."
 moves = Array[ExtResource("1_ob14c")]([SubResource("Resource_b2sep")])
 sort_order = 10
+vfx_hit = ExtResource("4_cms8w")
