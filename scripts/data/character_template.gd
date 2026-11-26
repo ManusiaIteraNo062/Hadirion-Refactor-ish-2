@@ -36,3 +36,22 @@ class_name CharacterTemplate
 @export var guard_vfx: PackedScene
 ## Position in the party (0 = first).
 @export var party_order: int = 0
+
+## --- Persona: the alteration itself, summoned in front of the character (optional) ---
+## A see-through figure that appears in front of the caster every time they use an Alteration,
+## plays its "cast" animation and fades away. See PANDUAN_PERSONA.md.
+@export_group("Persona (alteration)")
+## A SpriteFrames with the animations: cast (required) and idle (optional, plays while it fades in).
+@export var persona_frames: SpriteFrames
+## Played at the persona when it appears / when it fades away (scenes from res://scenes/vfx/).
+@export var persona_appear_vfx: PackedScene
+@export var persona_vanish_vfx: PackedScene
+## Where it stands relative to the character: x = towards the enemies, y = down (screen pixels, base size).
+@export var persona_offset: Vector2 = Vector2(90, 0)
+## Size relative to the character (1.0 = same pixel size).
+@export var persona_size: float = 1.0
+## How see-through it is (1 = solid, 0 = invisible) and its tint.
+@export_range(0.0, 1.0, 0.05) var persona_alpha: float = 0.6
+@export var persona_tint: Color = Color(0.8, 0.9, 1.0, 1.0)
+## The frame of "cast" (counting from 0) where the spell is released: the damage shows up then.
+@export var persona_impact_frame: int = 4

@@ -1,0 +1,33 @@
+head/faces/${head}/neutral/walk.png
+	- Note: Original by Redshrike, Expressions by ElizaWy, mapped to all frames by JaidynReiman
+	- Licenses:
+		- OGA-BY 3.0
+	- Authors:
+		- JaidynReiman
+		- ElizaWy
+		- Stephen Challener (Redshrike)
+	- Links:
+		- https://github.com/ElizaWy/LPC/tree/main/Characters/Head
+		- https://opengameart.org/content/ulpc-expanded-expressions
+
+neck/amulet/dangle/male/walk/silver_green.png
+	- Licenses:
+		- CC0
+	- Authors:
+		- bluecarrot16
+		- AntumDeluge
+	- Links:
+		- https://opengameart.org/content/dungeon-crawl-32x32-tiles
+		- https://opengameart.org/content/cc0-jewelry-icons
+		- https://opengameart.org/content/lpc-jewelry
+
+tools/whip/bgtool_whip.png
+	- Licenses:
+		- OGA-BY 3.0+
+		- GPL 3.0
+		- CC-BY 4.0
+	- Authors:
+		- bluecarrot16
+	- Links:
+		- https://opengameart.org/content/lpc-more-weapons
+

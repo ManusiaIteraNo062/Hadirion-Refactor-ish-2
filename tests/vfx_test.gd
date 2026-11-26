@@ -67,6 +67,10 @@ func _init() -> void:
 	await wait(2.0)
 
 	# --- Alteration: Vfx Hit on every target
+	# The persona plays effects of its own, so switch it and the general Alter Vfx off for the next checks,
+	# which are about the skill's own Vfx Cast / Vfx Hit.
+	hero_fig._persona_frames = null
+	hero_fig.alter_vfx = null
 	hero.alteration_moves.append(rejuvenate_move)
 	stage._on_action_announced(hero, rejuvenate_move.move_name)
 	check("an Alteration without Vfx Cast / Alter Vfx plays nothing when it starts", VfxPlayer.playing_count() == 0)
@@ -77,7 +81,7 @@ func _init() -> void:
 	# --- Alteration: Vfx Cast on the caster when it starts
 	var cast_move: Move = rejuvenate_move.duplicate()
 	cast_move.move_name = "Cast Test"
-	cast_move.vfx_cast = load("res://scenes/vfx/hit_spark.tscn")
+	cast_move.vfx_cast = hero_fig.attack_vfx   # any effect scene will do
 	hero.alteration_moves.append(cast_move)
 	stage._on_action_announced(hero, "Cast Test")
 	check("a skill's Vfx Cast plays when it starts", VfxPlayer.playing_count() == 1)

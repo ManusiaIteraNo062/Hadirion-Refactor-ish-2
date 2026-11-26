@@ -198,14 +198,23 @@ func _on_action_announced(user: BattleUnit, action_name: String) -> void:
 			fig.show_pose("attack", ATTACK_POSE_SECONDS)
 			_acting = user
 	elif _has_move_named(user.alteration_moves, action_name):
-		fig.show_pose("alter", ALTER_POSE_SECONDS)
+		# A character with a persona may have its own "summon" pose; otherwise the usual "alter".
+		var pose: String = "alter"
+		if fig.has_persona() and fig.has_animation("summon"):
+			pose = "summon"
+		fig.show_pose(pose, ALTER_POSE_SECONDS)
 		fig.flicker()
+		fig.play_persona()   # the persona appears in front of the character (nothing without one)
 		# This skill's own cast effect, or else the character's general Alter Vfx.
+		# With a persona it plays on the persona, because the persona is the one casting.
 		var cast_move: Move = _move_named(user.alteration_moves, action_name)
 		var cast_fx: PackedScene = fig.alter_vfx
 		if cast_move != null and cast_move.vfx_cast != null:
 			cast_fx = cast_move.vfx_cast
-		VfxPlayer.play(cast_fx, self, fig.vfx_position())
+		var cast_pos: Vector2 = fig.vfx_position()
+		if fig.has_persona():
+			cast_pos = fig.persona_vfx_position()
+		VfxPlayer.play(cast_fx, self, cast_pos)
 		_announced_kind = "alter"
 	elif _has_move_named(user.basic_moves, action_name):
 		fig.show_pose("attack", ATTACK_POSE_SECONDS)
@@ -236,8 +245,13 @@ func _on_action_targeted(user: BattleUnit, targets: Array) -> void:
 		lead_in = fig.lunge_impact_seconds()
 		follow_through = fig.lunge_total_seconds() - lead_in
 	elif _announced_kind == "alter":
-		lead_in = fig.alter_impact_seconds()
-		follow_through = maxf(0.0, fig.anim_seconds("alter") - lead_in)
+		if fig.has_persona():
+			# The spell is released when the persona casts; the turn goes on after it has faded away.
+			lead_in = fig.persona_impact_seconds()
+			follow_through = maxf(0.0, fig.persona_total_seconds() - lead_in)
+		else:
+			lead_in = fig.alter_impact_seconds()
+			follow_through = maxf(0.0, fig.anim_seconds("alter") - lead_in)
 	if lead_in <= 0.0:
 		return
 	battle_manager.visual_lead_in = lead_in
@@ -310,6 +324,7 @@ func _load_art(unit: BattleUnit, figure: UnitVisual, party: bool) -> void:
 		figure.attack_vfx = template.attack_vfx
 		figure.alter_vfx = template.alter_vfx
 		figure.guard_vfx = template.guard_vfx
+		figure.set_persona(template)   # no persona_frames = no persona
 		# An animated sprite sheet wins over the single pictures.
 		if template.sprite_frames != null:
 			figure.set_animated_art(template.sprite_frames, false)

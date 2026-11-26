@@ -49,10 +49,24 @@ const FIGURE_HEIGHT := 122.0
 ## The frame of "alter" (counting from 0) where the spell leaves the hands.
 @export var alter_impact_frame: int = 4
 
+@export_group("Persona (the alteration, summoned in front of the character)")
+## Seconds the persona takes to fade in, and again to fade out.
+@export var persona_fade_seconds: float = 0.25
+## How many pixels the persona floats up while it casts (screen pixels at base size).
+@export var persona_float_height: float = 4.0
+
 ## Effects (set by the stage from the character / enemy data).
 var attack_vfx: PackedScene
 var alter_vfx: PackedScene
 var guard_vfx: PackedScene
+var persona_appear_vfx: PackedScene
+var persona_vanish_vfx: PackedScene
+# These come from the character's "Persona (alteration)" settings (see set_persona).
+var persona_offset: Vector2 = Vector2(90, 0)
+var persona_size: float = 1.0
+var persona_alpha: float = 0.6
+var persona_tint: Color = Color(0.8, 0.9, 1.0)
+var persona_impact_frame: int = 4
 ## True once dragged off / faded out, so a window resize doesn't put it back.
 var gone: bool = false
 
@@ -64,10 +78,14 @@ var _anchor: Marker2D
 var _pose_tween: Tween
 var _lunge_tween: Tween
 var _lunging: bool = false
+var _persona_frames: SpriteFrames   # the persona's sprite sheet (null = no persona)
+var _persona: AnimatedSprite2D
+var _persona_tween: Tween
 
 func _ready() -> void:
 	_sprite = get_node("Sprite")
 	_anim = get_node("AnimSprite")
+	_persona = get_node("PersonaSprite")
 	_anchor = get_node("VfxAnchor")
 	_anim.animation_finished.connect(_on_anim_finished)
 
@@ -106,6 +124,15 @@ func has_art() -> bool:
 func update_layout() -> void:
 	queue_redraw()
 	var feet: float = 50.0 * figure_scale
+	if _persona_frames != null:
+		# Same pixel size as the character (x persona_size); its hem stands on the character's feet line,
+		# shifted by persona_offset (x = towards the enemies).
+		var persona_frame_height: float = _persona_frames.get_frame_texture("cast", 0).get_height()
+		var persona_factor: float = FIGURE_HEIGHT * figure_scale * anim_size * persona_size / persona_frame_height
+		var base: float = figure_scale / 0.65
+		_persona.scale = Vector2(persona_factor, persona_factor)
+		_persona.position = Vector2(persona_offset.x * base,
+				feet - (anim_feet_y - persona_frame_height / 2.0) * persona_factor + persona_offset.y * base)
 	if _frames != null:
 		var frame_height: float = _frames.get_frame_texture("idle", 0).get_height()
 		var factor: float = FIGURE_HEIGHT * figure_scale * anim_size / frame_height
@@ -185,12 +212,16 @@ func anim_seconds(anim_name: String) -> float:
 
 ## How long the animation takes to reach `frame` (counting from 0), in seconds.
 func _seconds_until_frame(anim_name: String, frame: int) -> float:
-	if _frames == null or not _frames.has_animation(anim_name):
+	return _frames_seconds(_frames, anim_name, frame)
+
+## Same, for any SpriteFrames (the persona has its own).
+func _frames_seconds(frames: SpriteFrames, anim_name: String, frame: int) -> float:
+	if frames == null or not frames.has_animation(anim_name):
 		return 0.0
 	var total: float = 0.0
-	for i in range(mini(frame, _frames.get_frame_count(anim_name))):
-		total += _frames.get_frame_duration(anim_name, i)
-	return total / maxf(_frames.get_animation_speed(anim_name), 0.01)
+	for i in range(mini(frame, frames.get_frame_count(anim_name))):
+		total += frames.get_frame_duration(anim_name, i)
+	return total / maxf(frames.get_animation_speed(anim_name), 0.01)
 
 ## Seconds from the start of a lunge until the club hits (the damage should show up then).
 func lunge_impact_seconds() -> float:
@@ -237,11 +268,104 @@ func _end_lunge(home: Vector2) -> void:
 	position = home
 	show_pose("idle")
 
+# ---- the persona (the alteration itself) -------------------------------------------------
+
+## Give this fighter a persona from the character's "Persona (alteration)" settings.
+## Does nothing when the character has no (usable) persona_frames.
+func set_persona(template: CharacterTemplate) -> void:
+	var frames: SpriteFrames = template.persona_frames
+	if frames == null or not frames.has_animation("cast") or frames.get_frame_count("cast") == 0:
+		return
+	var first: Texture2D = frames.get_frame_texture("cast", 0)
+	var first_atlas: AtlasTexture = first as AtlasTexture
+	if first == null or (first_atlas != null and first_atlas.atlas == null):
+		return   # the PNG is not imported (yet): no persona
+	_persona_frames = frames
+	persona_offset = template.persona_offset
+	persona_size = template.persona_size
+	persona_alpha = template.persona_alpha
+	persona_tint = template.persona_tint
+	persona_impact_frame = template.persona_impact_frame
+	persona_appear_vfx = template.persona_appear_vfx
+	persona_vanish_vfx = template.persona_vanish_vfx
+	_persona.sprite_frames = frames
+	_persona.visible = false
+	update_layout()
+
+func has_persona() -> bool:
+	return _persona_frames != null
+
+## True if the character's own sprite sheet has this animation (for example the optional "summon" pose).
+func has_animation(anim_name: String) -> bool:
+	return _frames != null and _frames.has_animation(anim_name)
+
+## Seconds from the start of the summon until the persona releases the spell (the damage shows up then).
+func persona_impact_seconds() -> float:
+	return persona_fade_seconds + _frames_seconds(_persona_frames, "cast", persona_impact_frame)
+
+## Seconds the whole summon takes: fade in + cast + fade out.
+func persona_total_seconds() -> float:
+	return persona_fade_seconds * 2.0 + _frames_seconds(_persona_frames, "cast", 1000000)
+
+## Where effects for the persona appear (the middle of the persona), in the stage's coordinates.
+func persona_vfx_position() -> Vector2:
+	return _persona.global_position
+
+## Summon the persona: it fades in a little in front of the character, plays its "cast" animation,
+## then fades away. Does nothing without a persona.
+func play_persona() -> void:
+	if _persona_frames == null:
+		return
+	if _persona_tween:
+		_persona_tween.kill()
+	var base: float = figure_scale / 0.65
+	var rest: Vector2 = _persona.position
+	var solid: Color = Color(persona_tint.r, persona_tint.g, persona_tint.b, persona_alpha)
+	var clear: Color = Color(persona_tint.r, persona_tint.g, persona_tint.b, 0.0)
+	var cast_seconds: float = _frames_seconds(_persona_frames, "cast", 1000000)
+	_persona.modulate = clear
+	_persona.position = rest + Vector2(-14.0 * base, 0.0)   # starts a little closer to the character, drifts out
+	_persona.visible = true
+	_persona.play("idle" if _persona_frames.has_animation("idle") else "cast")
+	VfxPlayer.play(persona_appear_vfx, get_parent(), persona_vfx_position())
+	_persona_tween = create_tween()
+	# 1) fade in while drifting out to its spot
+	_persona_tween.tween_property(_persona, "modulate", solid, persona_fade_seconds)
+	_persona_tween.parallel().tween_property(_persona, "position", rest, persona_fade_seconds).set_trans(Tween.TRANS_SINE)
+	# 2) cast (it floats up a little and comes back down)
+	_persona_tween.tween_callback(_persona.play.bind("cast"))
+	_persona_tween.tween_method(_persona_float.bind(rest), 0.0, 1.0, cast_seconds)
+	# 3) fade away
+	_persona_tween.tween_callback(_persona_vanish_fx)
+	_persona_tween.tween_property(_persona, "modulate", clear, persona_fade_seconds)
+	# 4) done
+	_persona_tween.tween_callback(_end_persona.bind(rest))
+
+## One step of the float during the cast (t goes from 0 to 1): up and back down.
+func _persona_float(t: float, rest: Vector2) -> void:
+	_persona.position = rest + Vector2(0.0, -sin(t * PI) * persona_float_height * figure_scale / 0.65)
+
+func _persona_vanish_fx() -> void:
+	VfxPlayer.play(persona_vanish_vfx, get_parent(), persona_vfx_position())
+
+func _end_persona(rest: Vector2) -> void:
+	_persona.visible = false
+	_persona.stop()
+	_persona.position = rest
+
+## Hide the persona right away (used when the character goes down).
+func _hide_persona_now() -> void:
+	if _persona_tween:
+		_persona_tween.kill()
+	if _persona != null:
+		_persona.visible = false
+
 # ---- the end of a fight -----------------------------------------------------------------
 
 ## A party member went down: dragged off the left side of the screen, wobbling.
 func play_drag_off() -> void:
 	gone = true
+	_hide_persona_now()
 	if _lunge_tween:
 		_lunge_tween.kill()
 	_lunging = false

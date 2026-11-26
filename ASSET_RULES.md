@@ -58,6 +58,28 @@ Animation names matter. Only `idle` is required; a missing one just shows idle.
 * LPC art needs credit: keep `assets/characters/helder/credits/credits.txt` and show it in the game's credits.
 * Check your work: `godot --headless --path . --script res://tests/anim_test.gd` -> ALL PASSED.
 
+## 1c. Persona (the alteration as a see-through figure)
+A character can have a **persona** (like a Stand or a Persona): a see-through figure that appears in front of the
+caster every time they use an Alteration, plays its `cast` animation and fades away. Helder's is Oxypetalum
+(`assets/characters/helder/oxypetalum/oxypetalum_frames.tres`). Everything lives in the character's `.tres`,
+group **Persona (alteration)**; step-by-step guide: `PANDUAN_PERSONA.md`.
+
+| Setting | What it does |
+|---|---|
+| Persona Frames | SpriteFrames with `cast` (required) and `idle` (optional, plays while it fades in) |
+| Persona Appear Vfx / Persona Vanish Vfx | effect scenes played at the persona when it appears / fades away |
+| Persona Offset | where it stands relative to the character (x = towards the enemies, y = down) |
+| Persona Size / Alpha / Tint | size, how see-through it is (1 = solid), colour tint |
+| Persona Impact Frame | the frame of `cast` where the spell is released: the damage shows up then |
+
+* The spell is released at the persona's impact frame, and the next turn starts after the persona has faded away
+  (the stage asks the BattleManager to wait, the same way as for the jump-and-swing).
+* Fade time and float height are on the root node of `scenes/battle/unit_visual.tscn` (*Persona Fade Seconds*, *Persona Float Height*).
+* The character still plays its own `alter` animation. Give its SpriteFrames an animation called `summon` and that one
+  is used instead whenever there is a persona.
+* A skill's *Vfx Cast* plays on the persona when there is one; *Vfx Hit* still plays on the targets.
+* Check your work: `godot --headless --path . --script res://tests/persona_test.gd` -> ALL PASSED.
+
 ## 2. Effects (VFX)
 Each effect is a scene (`.tscn`). Put them in `assets/vfx/` or `scenes/vfx/`, then drag
 them into the character / enemy `.tres`:

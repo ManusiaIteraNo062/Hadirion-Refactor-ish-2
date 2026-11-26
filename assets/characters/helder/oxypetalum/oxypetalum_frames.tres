@@ -1,0 +1,80 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://k8kag24nx32v"]
+
+[ext_resource type="Texture2D" uid="uid://cf6hqcumtwlax" path="res://assets/characters/helder/oxypetalum/idle.png" id="1_idle"]
+[ext_resource type="Texture2D" uid="uid://vhhvcmk88kvd" path="res://assets/characters/helder/oxypetalum/spellcast.png" id="2_spell"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cast_0"]
+atlas = ExtResource("2_spell")
+region = Rect2(0, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cast_1"]
+atlas = ExtResource("2_spell")
+region = Rect2(64, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cast_2"]
+atlas = ExtResource("2_spell")
+region = Rect2(128, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cast_3"]
+atlas = ExtResource("2_spell")
+region = Rect2(192, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cast_4"]
+atlas = ExtResource("2_spell")
+region = Rect2(256, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cast_5"]
+atlas = ExtResource("2_spell")
+region = Rect2(320, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cast_6"]
+atlas = ExtResource("2_spell")
+region = Rect2(384, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_0"]
+atlas = ExtResource("1_idle")
+region = Rect2(0, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_1"]
+atlas = ExtResource("1_idle")
+region = Rect2(64, 192, 64, 64)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cast_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cast_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cast_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cast_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cast_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cast_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cast_6")
+}],
+"loop": 0,
+"name": &"cast",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle_1")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 3.0
+}]

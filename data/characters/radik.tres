@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://chph8vn7g0bjt" path="res://scenes/vfx/attack/punch_hit.tscn" id="1_ergkg"]
 [ext_resource type="SpriteFrames" uid="uid://cssimxntrgilm" path="res://assets/characters/radik/radik_frames.tres" id="2_42giw"]
 [ext_resource type="PackedScene" uid="uid://te8mrajwd8js" path="res://scenes/vfx/guard/barrier_block.tscn" id="2_wo2te"]
+[ext_resource type="SpriteFrames" uid="uid://b06r6dyvjsp5l" path="res://assets/characters/radik/palesa/palesa_frames.tres" id="3_qxdbo"]
+[ext_resource type="PackedScene" uid="uid://bcnevnw60j18d" path="res://scenes/vfx/persona/vanish_light_palesa.tscn" id="4_gurdy"]
 
 [resource]
 script = ExtResource("1_c0rds")
@@ -20,3 +22,5 @@ sprite_frames = ExtResource("2_42giw")
 attack_vfx = ExtResource("1_ergkg")
 guard_vfx = ExtResource("2_wo2te")
 party_order = 1
+persona_frames = ExtResource("3_qxdbo")
+persona_vanish_vfx = ExtResource("4_gurdy")
