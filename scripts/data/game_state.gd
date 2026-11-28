@@ -230,19 +230,36 @@ func save(path: String = "") -> void:
 		"enemies_seen": enemies_seen.keys(),
 		"seen_lobby_intro": seen_lobby_intro,
 	}
-	var f := FileAccess.open(path, FileAccess.WRITE)
-	if f:
-		f.store_string(JSON.stringify(data))
+	# Write to a temporary file first. If the game stops half-way (crash, power cut),
+	# the real save is still the old, complete one.
+	var temp_path: String = path + ".tmp"
+	var f := FileAccess.open(temp_path, FileAccess.WRITE)
+	if f == null:
+		push_error("Could not save the game (%s)" % error_string(FileAccess.get_open_error()))
+		return
+	f.store_string(JSON.stringify(data))
+	f.close()   # everything must be on disk before the next step
+	# Replace the real save with the finished one.
+	var err: int = DirAccess.rename_absolute(ProjectSettings.globalize_path(temp_path), ProjectSettings.globalize_path(path))
+	if err != OK:
+		push_error("Could not save the game (%s)" % error_string(err))
 
 static func load_or_new(path: String = SAVE_PATH) -> GameState:
 	var state := GameState.new()
 	state.save_path = path
 	if FileAccess.file_exists(path):
 		var f := FileAccess.open(path, FileAccess.READ)
-		if f:
-			var parsed = JSON.parse_string(f.get_as_text())
-			if parsed is Dictionary:
-				state._apply(parsed)
+		var json: JSON = JSON.new()
+		var readable: bool = false
+		if f and json.parse(f.get_as_text()) == OK and json.data is Dictionary:
+			readable = true
+		if readable:
+			state._apply(json.data)
+		else:
+			# The file exists but cannot be read. Keep it as "<name>.broken" so the next
+			# save does not overwrite it, and start a new game.
+			push_warning("Save file is damaged, starting a new game. The old file was kept as %s.broken" % path)
+			DirAccess.rename_absolute(ProjectSettings.globalize_path(path), ProjectSettings.globalize_path(path + ".broken"))
 	state.ensure_defaults()
 	return state
 

@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b2mgw3j6gqifw"]
 
-[ext_resource type="Script" path="res://scripts/ui/unit_visual.gd" id="1_u8kh7"]
+[ext_resource type="Script" uid="uid://vmvcslhpoq0d" path="res://scripts/ui/unit_visual.gd" id="1_u8kh7"]
 
 [node name="UnitVisual" type="Node2D" unique_id=1196041182]
 script = ExtResource("1_u8kh7")
@@ -12,5 +12,9 @@ horizontal_alignment = 1
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1707936303]
 visible = false
+
+[node name="AnimSprite" type="AnimatedSprite2D" parent="." unique_id=1877322214]
+visible = false
+texture_filter = 1
 
 [node name="VfxAnchor" type="Marker2D" parent="." unique_id=425001711]
