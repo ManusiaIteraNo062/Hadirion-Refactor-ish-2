@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://jqoiw82xkxao"
-path="res://.godot/imported/vanish_light.png-dffd486d7673e2dee8d4086a6b7fe2b3.ctex"
+uid="uid://cwuau6w6ntdx4"
+path="res://.godot/imported/idle.png-56a8995aa3873a28c37b0d6021ca3365.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/vfx/persona/vanish_light.png"
-dest_files=["res://.godot/imported/vanish_light.png-dffd486d7673e2dee8d4086a6b7fe2b3.ctex"]
+source_file="res://assets/enemies/aggressive_altered/idle.png"
+dest_files=["res://.godot/imported/idle.png-56a8995aa3873a28c37b0d6021ca3365.ctex"]
 
 [params]
 

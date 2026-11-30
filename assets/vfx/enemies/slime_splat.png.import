@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://clnycqo2fvoda"
-path="res://.godot/imported/vanish_light_palesa.png-faaab4f43702b82142be420abb346648.ctex"
+uid="uid://dmgql8v64pxpx"
+path="res://.godot/imported/slime_splat.png-19908424082bcf3beb867e3a3f7dedeb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/vfx/persona/vanish_light_palesa.png"
-dest_files=["res://.godot/imported/vanish_light_palesa.png-faaab4f43702b82142be420abb346648.ctex"]
+source_file="res://assets/vfx/enemies/slime_splat.png"
+dest_files=["res://.godot/imported/slime_splat.png-19908424082bcf3beb867e3a3f7dedeb.ctex"]
 
 [params]
 

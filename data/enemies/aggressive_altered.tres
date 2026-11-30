@@ -3,6 +3,9 @@
 [ext_resource type="Script" path="res://scripts/data/move.gd" id="1_move"]
 [ext_resource type="Script" path="res://scripts/data/enemy_type.gd" id="2_et"]
 [ext_resource type="Script" path="res://scripts/data/status_application.gd" id="3_sa"]
+[ext_resource type="Texture2D" path="res://assets/enemies/aggressive_altered/idle.png" id="10_idle"]
+[ext_resource type="Texture2D" path="res://assets/enemies/aggressive_altered/attack.png" id="11_attack"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/enemies/shadow_claw.tscn" id="12_hitfx"]
 
 [sub_resource type="Resource" id="SA_0"]
 script = ExtResource("3_sa")
@@ -35,6 +38,9 @@ inflicts = Array[ExtResource("3_sa")]([SubResource("SA_1")])
 
 [resource]
 script = ExtResource("2_et")
+idle_texture = ExtResource("10_idle")
+attack_texture = ExtResource("11_attack")
+attack_vfx = ExtResource("12_hitfx")
 display_name = "Aggressive Altered"
 health = 95
 moves = Array[ExtResource("1_move")]([SubResource("Move_0"), SubResource("Move_1")])

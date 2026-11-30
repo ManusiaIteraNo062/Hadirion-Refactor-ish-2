@@ -67,9 +67,9 @@ func _init() -> void:
 	await wait(2.0)
 
 	# --- Alteration: Vfx Hit on every target
-	# The persona plays effects of its own, so switch it and the general Alter Vfx off for the next checks,
+	# The alteration plays effects of its own, so switch it and the general Alter Vfx off for the next checks,
 	# which are about the skill's own Vfx Cast / Vfx Hit.
-	hero_fig._persona_frames = null
+	hero_fig._alteration_frames = null
 	hero_fig.alter_vfx = null
 	hero.alteration_moves.append(rejuvenate_move)
 	stage._on_action_announced(hero, rejuvenate_move.move_name)

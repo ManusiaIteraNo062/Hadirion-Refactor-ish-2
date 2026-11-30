@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cquntxagc3hmo"
-path="res://.godot/imported/vanish_light_taksaka.png-63ef64bdea2bea4f622d78725d212321.ctex"
+uid="uid://x2bdlj360kai"
+path="res://.godot/imported/shadow_claw.png-d42370127181872744f8d51f358fb60a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/vfx/persona/vanish_light_taksaka.png"
-dest_files=["res://.godot/imported/vanish_light_taksaka.png-63ef64bdea2bea4f622d78725d212321.ctex"]
+source_file="res://assets/vfx/enemies/shadow_claw.png"
+dest_files=["res://.godot/imported/shadow_claw.png-d42370127181872744f8d51f358fb60a.ctex"]
 
 [params]
 

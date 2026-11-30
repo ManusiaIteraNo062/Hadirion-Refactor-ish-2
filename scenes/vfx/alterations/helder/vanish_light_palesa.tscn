@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bcnevnw60j18d"]
 
-[ext_resource type="Texture2D" uid="uid://clnycqo2fvoda" path="res://assets/vfx/persona/vanish_light_palesa.png" id="1_415rw"]
+[ext_resource type="Texture2D" uid="uid://clnycqo2fvoda" path="res://assets/vfx/alterations/helder/vanish_light_palesa.png" id="1_415rw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_p3gao"]
 atlas = ExtResource("1_415rw")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwscjp8qm20og"
-path="res://.godot/imported/summon_circle.png-82f23da8baf2d125bfe0c2da458e6e8d.ctex"
+uid="uid://cfka54e44r2q4"
+path="res://.godot/imported/attack.png-a7f28486768212ac290f7d45a349b100.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/vfx/persona/summon_circle.png"
-dest_files=["res://.godot/imported/summon_circle.png-82f23da8baf2d125bfe0c2da458e6e8d.ctex"]
+source_file="res://assets/enemies/sloppy_altered/attack.png"
+dest_files=["res://.godot/imported/attack.png-a7f28486768212ac290f7d45a349b100.ctex"]
 
 [params]
 

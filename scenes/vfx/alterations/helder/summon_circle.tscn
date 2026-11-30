@@ -1,6 +1,6 @@
-[gd_scene load_steps=23 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/vfx/persona/summon_circle.png" id="1_sheet"]
+[ext_resource type="Texture2D" uid="uid://bwscjp8qm20og" path="res://assets/vfx/alterations/helder/summon_circle.png" id="1_sheet"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0"]
 atlas = ExtResource("1_sheet")

@@ -1,6 +1,6 @@
 extends SceneTree
-## Tests for Helder's persona (Oxypetalum): it is summoned in front of him for every Alteration.
-##   godot --headless --path . --script res://tests/persona_test.gd
+## Tests for Helder's alteration (Oxypetalum): it is summoned in front of him for every Alteration.
+##   godot --headless --path . --script res://tests/alteration_test.gd
 ## Open the project in the editor once first, so the new PNGs get imported.
 ## Prints PASS / FAIL for each check and ends with ALL PASSED.
 
@@ -42,43 +42,43 @@ func _init() -> void:
 	await process_frame
 
 	var hero_fig: UnitVisual = stage._figures[hero]
-	var persona: AnimatedSprite2D = hero_fig.get_node("PersonaSprite")
+	var alteration: AnimatedSprite2D = hero_fig.get_node("AlterationSprite")
 
 	# --- the data
-	check("Helder has a persona", hero_fig.has_persona())
-	check("... with a 'cast' animation", persona.sprite_frames.has_animation("cast"))
-	check("... hidden until an Alteration is used", not persona.visible)
-	check("... with an appear effect and a vanish effect", hero_fig.persona_appear_vfx != null and hero_fig.persona_vanish_vfx != null)
-	check("... and it is see-through", hero_fig.persona_alpha > 0.0 and hero_fig.persona_alpha < 1.0)
+	check("Helder has a alteration", hero_fig.has_alteration())
+	check("... with a 'cast' animation", alteration.sprite_frames.has_animation("cast"))
+	check("... hidden until an Alteration is used", not alteration.visible)
+	check("... with an appear effect and a vanish effect", hero_fig.alteration_appear_vfx != null and hero_fig.alteration_vanish_vfx != null)
+	check("... and it is see-through", hero_fig.alteration_alpha > 0.0 and hero_fig.alteration_alpha < 1.0)
 
 	# --- an Alteration summons it
 	var rejuvenate: Skill = load("res://data/skills/helder/h_rejuvenate.tres")
 	var move: Move = rejuvenate.build_moves()[0]
 	hero.alteration_moves.append(move)
 	stage._on_action_announced(hero, move.move_name)
-	check("an Alteration summons the persona (still invisible, it fades in)", persona.visible and persona.modulate.a < 0.1)
+	check("an Alteration summons the alteration (still invisible, it fades in)", alteration.visible and alteration.modulate.a < 0.1)
 	check("... and its appear effect plays", VfxPlayer.playing_count() >= 1)
 	stage._on_action_targeted(hero, [foe])
-	check("the manager is asked to wait until the persona releases the spell",
-		bm.visual_lead_in > 0.3 and absf(bm.visual_lead_in - hero_fig.persona_impact_seconds()) < 0.001)
-	check("... and until the persona has faded away",
-		absf(bm.visual_lead_in + bm.visual_follow_through - hero_fig.persona_total_seconds()) < 0.001)
+	check("the manager is asked to wait until the alteration releases the spell",
+		bm.visual_lead_in > 0.3 and absf(bm.visual_lead_in - hero_fig.alteration_impact_seconds()) < 0.001)
+	check("... and until the alteration has faded away",
+		absf(bm.visual_lead_in + bm.visual_follow_through - hero_fig.alteration_total_seconds()) < 0.001)
 	bm.visual_lead_in = 0.0
 	bm.visual_follow_through = 0.0
 
-	await wait(hero_fig.persona_fade_seconds + 0.2)
-	check("it has faded in to its see-through alpha", absf(persona.modulate.a - hero_fig.persona_alpha) < 0.05)
-	check("... and plays its cast animation", persona.animation == &"cast")
-	check("it stands in front of the character, towards the enemies", persona.position.x > 40.0)
+	await wait(hero_fig.alteration_fade_seconds + 0.2)
+	check("it has faded in to its see-through alpha", absf(alteration.modulate.a - hero_fig.alteration_alpha) < 0.05)
+	check("... and plays its cast animation", alteration.animation == &"cast")
+	check("it stands in front of the character, towards the enemies", alteration.position.x > 40.0)
 
-	await wait(hero_fig.persona_total_seconds())
-	check("then it fades away and hides", not persona.visible)
+	await wait(hero_fig.alteration_total_seconds())
+	check("then it fades away and hides", not alteration.visible)
 
-	# --- a defeated character loses its persona at once
+	# --- a defeated character loses its alteration at once
 	stage._on_action_announced(hero, move.move_name)
 	await wait(0.1)
 	stage._on_unit_defeated(hero)
-	check("a defeated character's persona disappears at once", not persona.visible)
+	check("a defeated character's alteration disappears at once", not alteration.visible)
 
 	print("")
 	if fails == 0:

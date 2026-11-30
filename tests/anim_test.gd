@@ -80,7 +80,7 @@ func _init() -> void:
 		check("an Alteration plays the spellcast", anim.animation == &"alter")
 		stage._on_action_targeted(hero, [foe])
 		check("... and the manager is asked to wait until the spell leaves the hands",
-			bm.visual_lead_in > 0.0 and absf(bm.visual_lead_in - (hero_fig.persona_impact_seconds() if hero_fig.has_persona() else hero_fig.alter_impact_seconds())) < 0.001)
+			bm.visual_lead_in > 0.0 and absf(bm.visual_lead_in - (hero_fig.alteration_impact_seconds() if hero_fig.has_alteration() else hero_fig.alter_impact_seconds())) < 0.001)
 		bm.visual_lead_in = 0.0
 		bm.visual_follow_through = 0.0
 		await wait(0.9)
