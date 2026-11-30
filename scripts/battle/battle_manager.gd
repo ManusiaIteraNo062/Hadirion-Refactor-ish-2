@@ -122,7 +122,7 @@ func _run_battle_loop() -> void:
 		for unit in enemy_team:
 			if not unit.is_alive():
 				continue
-			_process_enemy_turn(unit)
+			await _process_enemy_turn(unit)
 			if _stopped or await _check_battle_over():
 				return
 
@@ -233,7 +233,7 @@ func _process_enemy_turn(unit: BattleUnit) -> void:
 		var action_data := _choose_enemy_action(unit)
 		if action_data.is_empty():
 			break
-		_execute_action(unit, action_data)
+		await _execute_action(unit, action_data)   # waits if the stage asked for a moment (visual_lead_in)
 	_finish_turn(unit)
 
 ## Enemy action selection.
