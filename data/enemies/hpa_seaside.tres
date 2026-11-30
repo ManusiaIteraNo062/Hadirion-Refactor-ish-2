@@ -1,73 +1,79 @@
-[gd_resource type="Resource" script_class="EnemyType" format=3]
+[gd_resource type="Resource" script_class="EnemyType" format=3 uid="uid://dk1jeccgu6hb1"]
 
-[ext_resource type="Script" path="res://scripts/data/move.gd" id="1_move"]
-[ext_resource type="Script" path="res://scripts/data/enemy_type.gd" id="2_et"]
-[ext_resource type="Script" path="res://scripts/data/status_application.gd" id="3_sa"]
+[ext_resource type="Texture2D" uid="uid://cwk6lvrli42tr" path="res://assets/enemies/hpa_seaside/attack.png" id="1_dm4to"]
+[ext_resource type="Script" uid="uid://4xgi717k5nhv" path="res://scripts/data/move.gd" id="1_move"]
+[ext_resource type="Script" uid="uid://cmesy5kbcm4bm" path="res://scripts/data/enemy_type.gd" id="2_et"]
+[ext_resource type="PackedScene" uid="uid://di2j87r7n0kwp" path="res://scenes/vfx/enemies/water_whip.tscn" id="2_kpuhx"]
+[ext_resource type="Texture2D" uid="uid://cbghn32yv7vj2" path="res://assets/enemies/hpa_seaside/idle.png" id="2_sh6h2"]
+[ext_resource type="Script" uid="uid://cq4hf5fa0gfoj" path="res://scripts/data/status_application.gd" id="3_sa"]
+[ext_resource type="PackedScene" uid="uid://bvfhe2y1eejld" path="res://scenes/vfx/enemies/water_jet.tscn" id="6_kpuhx"]
+[ext_resource type="PackedScene" uid="uid://7nxpdlqv03ig" path="res://scenes/vfx/enemies/whirlpool.tscn" id="7_sy1oa"]
+[ext_resource type="PackedScene" uid="uid://dm8x724l53xeb" path="res://scenes/vfx/enemies/water_whip_3x.tscn" id="8_m83r1"]
+[ext_resource type="PackedScene" uid="uid://b1lglcusntbkw" path="res://scenes/vfx/enemies/water_geyser.tscn" id="9_f2hre"]
 
 [sub_resource type="Resource" id="SA_0"]
 script = ExtResource("3_sa")
 kind = 1
-stacks = 1
 
 [sub_resource type="Resource" id="Move_0"]
 script = ExtResource("1_move")
 move_name = "Needle"
-description = "Menusuk satu target dengan jarum beracun"
 power = 11
+description = "Menusuk satu target dengan jarum beracun"
 scaling_mult = 0.0
 inflicts = Array[ExtResource("3_sa")]([SubResource("SA_0")])
+vfx_hit = ExtResource("6_kpuhx")
 
 [sub_resource type="Resource" id="SA_1"]
 script = ExtResource("3_sa")
-kind = 3
 stacks = 5
 
 [sub_resource type="Resource" id="Move_1"]
 script = ExtResource("1_move")
 move_name = "Gloop Grapple"
-description = "Mencengkeram satu target dengan gloop tebal"
 power = 6
+description = "Mencengkeram satu target dengan gloop tebal"
 scaling_mult = 0.0
 stun_turns = 1
-cooldown = 1
 inflicts = Array[ExtResource("3_sa")]([SubResource("SA_1")])
+cooldown = 1
+vfx_hit = ExtResource("7_sy1oa")
 
 [sub_resource type="Resource" id="SA_2"]
 script = ExtResource("3_sa")
-kind = 3
 stacks = 2
 
 [sub_resource type="Resource" id="Move_2"]
 script = ExtResource("1_move")
 move_name = "Lashing"
-description = "Mencambuk seluruh party tiga kali"
+target_type = 1
 power = 4
+description = "Mencambuk seluruh party tiga kali"
 scaling_mult = 0.0
 hits = 3
-target_type = 1
+inflicts = Array[ExtResource("3_sa")]([SubResource("SA_2")])
 cooldown = 2
 inflicts_per_hit = false
-inflicts = Array[ExtResource("3_sa")]([SubResource("SA_2")])
+vfx_hit = ExtResource("8_m83r1")
 
 [sub_resource type="Resource" id="SA_3"]
 script = ExtResource("3_sa")
-kind = 3
 stacks = 3
 
 [sub_resource type="Resource" id="SA_4"]
 script = ExtResource("3_sa")
 kind = 1
-stacks = 1
 
 [sub_resource type="Resource" id="Move_3"]
 script = ExtResource("1_move")
 move_name = "Outburst"
-description = "Meledakkan gloop beracun ke seluruh party"
-power = 6
-scaling_mult = 0.0
 target_type = 1
-cooldown = 1
+power = 6
+description = "Meledakkan gloop beracun ke seluruh party"
+scaling_mult = 0.0
 inflicts = Array[ExtResource("3_sa")]([SubResource("SA_3"), SubResource("SA_4")])
+cooldown = 1
+vfx_hit = ExtResource("9_f2hre")
 
 [resource]
 script = ExtResource("2_et")
@@ -77,3 +83,7 @@ moves = Array[ExtResource("1_move")]([SubResource("Move_0"), SubResource("Move_1
 ai = 2
 actions_per_turn = 2
 is_boss = true
+idle_texture = ExtResource("2_sh6h2")
+attack_texture = ExtResource("1_dm4to")
+attack_vfx = ExtResource("2_kpuhx")
+art_size = 2.5

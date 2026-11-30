@@ -1,23 +1,25 @@
-[gd_resource type="Resource" script_class="EnemyType" format=3]
+[gd_resource type="Resource" script_class="EnemyType" format=3 uid="uid://bh6w5blwne5c5"]
 
-[ext_resource type="Script" path="res://scripts/data/move.gd" id="1_move"]
-[ext_resource type="Script" path="res://scripts/data/enemy_type.gd" id="2_et"]
-[ext_resource type="Script" path="res://scripts/data/status_application.gd" id="3_sa"]
+[ext_resource type="Script" uid="uid://4xgi717k5nhv" path="res://scripts/data/move.gd" id="1_move"]
+[ext_resource type="Texture2D" uid="uid://bfdovt2kcdrq4" path="res://assets/enemies/tough_altered/attack.png" id="1_r4fgk"]
+[ext_resource type="Texture2D" uid="uid://bgb3f2jntrtlg" path="res://assets/enemies/tough_altered/idle.png" id="2_bw52k"]
+[ext_resource type="PackedScene" uid="uid://bw0hq8wwhtgav" path="res://scenes/vfx/enemies/crater_impact.tscn" id="2_dlbec"]
+[ext_resource type="Script" uid="uid://cmesy5kbcm4bm" path="res://scripts/data/enemy_type.gd" id="2_et"]
+[ext_resource type="Script" uid="uid://cq4hf5fa0gfoj" path="res://scripts/data/status_application.gd" id="3_sa"]
 
 [sub_resource type="Resource" id="Move_0"]
 script = ExtResource("1_move")
 move_name = "Shove"
 description = "Mendorong satu target dengan bahu raksasa"
-power = 10
 scaling_mult = 0.0
 
 [sub_resource type="Resource" id="Move_1"]
 script = ExtResource("1_move")
 move_name = "Ram"
-description = "Menyeruduk dan menghantam seluruh party"
-power = 7
-scaling_mult = 0.0
 target_type = 1
+power = 7
+description = "Menyeruduk dan menghantam seluruh party"
+scaling_mult = 0.0
 cooldown = 2
 
 [resource]
@@ -25,4 +27,6 @@ script = ExtResource("2_et")
 display_name = "Tough Altered"
 health = 260
 moves = Array[ExtResource("1_move")]([SubResource("Move_0"), SubResource("Move_1")])
-ai = 1
+idle_texture = ExtResource("2_bw52k")
+attack_texture = ExtResource("1_r4fgk")
+attack_vfx = ExtResource("2_dlbec")

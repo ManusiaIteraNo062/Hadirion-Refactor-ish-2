@@ -5,7 +5,7 @@
 [ext_resource type="SpriteFrames" uid="uid://77jooi71ija5" path="res://assets/characters/dean/dean_frames.tres" id="2_73ru0"]
 [ext_resource type="PackedScene" uid="uid://dgdplrw4doyf8" path="res://scenes/vfx/guard/mana_shield.tscn" id="2_ndkno"]
 [ext_resource type="SpriteFrames" uid="uid://dn1pmubr77y6w" path="res://assets/characters/dean/taksaka/taksaka_frames.tres" id="3_4hn5f"]
-[ext_resource type="PackedScene" uid="uid://bpiy2t2yl1up5" path="res://scenes/vfx/persona/vanish_light_taksaka.tscn" id="4_nwr1g"]
+[ext_resource type="PackedScene" uid="uid://bpiy2t2yl1up5" path="res://scenes/vfx/alterations/helder/vanish_light_taksaka.tscn" id="4_nwr1g"]
 
 [resource]
 script = ExtResource("1_78s8e")
@@ -22,5 +22,5 @@ sprite_frames = ExtResource("2_73ru0")
 attack_vfx = ExtResource("1_sjl5n")
 guard_vfx = ExtResource("2_ndkno")
 party_order = 2
-persona_frames = ExtResource("3_4hn5f")
-persona_vanish_vfx = ExtResource("4_nwr1g")
+alteration_frames = ExtResource("3_4hn5f")
+alteration_vanish_vfx = ExtResource("4_nwr1g")

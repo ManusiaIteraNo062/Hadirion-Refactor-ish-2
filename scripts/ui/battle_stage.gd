@@ -197,23 +197,24 @@ func _on_action_announced(user: BattleUnit, action_name: String) -> void:
 		if not user.is_dummy:
 			fig.show_pose("attack", ATTACK_POSE_SECONDS)
 			_acting = user
+			_announced_kind = "attack"
 	elif _has_move_named(user.alteration_moves, action_name):
-		# A character with a persona may have its own "summon" pose; otherwise the usual "alter".
+		# A character with a alteration may have its own "summon" pose; otherwise the usual "alter".
 		var pose: String = "alter"
-		if fig.has_persona() and fig.has_animation("summon"):
+		if fig.has_alteration() and fig.has_animation("summon"):
 			pose = "summon"
 		fig.show_pose(pose, ALTER_POSE_SECONDS)
 		fig.flicker()
-		fig.play_persona()   # the persona appears in front of the character (nothing without one)
+		fig.play_alteration()   # the alteration appears in front of the character (nothing without one)
 		# This skill's own cast effect, or else the character's general Alter Vfx.
-		# With a persona it plays on the persona, because the persona is the one casting.
+		# With a alteration it plays on the alteration, because the alteration is the one casting.
 		var cast_move: Move = _move_named(user.alteration_moves, action_name)
 		var cast_fx: PackedScene = fig.alter_vfx
 		if cast_move != null and cast_move.vfx_cast != null:
 			cast_fx = cast_move.vfx_cast
 		var cast_pos: Vector2 = fig.vfx_position()
-		if fig.has_persona():
-			cast_pos = fig.persona_vfx_position()
+		if fig.has_alteration():
+			cast_pos = fig.alteration_vfx_position()
 		VfxPlayer.play(cast_fx, self, cast_pos)
 		_announced_kind = "alter"
 	elif _has_move_named(user.basic_moves, action_name):
@@ -231,24 +232,26 @@ func _on_action_announced(user: BattleUnit, action_name: String) -> void:
 ## BattleManager to wait (visual_lead_in, visual_follow_through), so the damage shows up when the
 ## club hits and the next turn only starts when the animation is over.
 func _on_action_targeted(user: BattleUnit, targets: Array) -> void:
-	if _announced_kind == "" or not _figures.has(user) or not _is_party(user):
+	if _announced_kind == "" or not _figures.has(user):
 		return
+	var party: bool = _is_party(user)
 	var fig: UnitVisual = _figures[user]
-	if not fig.is_animated():
+	# A party member needs an animated sprite sheet to move; an enemy can jump with single pictures too.
+	if party and not fig.is_animated():
 		return
 	var lead_in: float = 0.0          # seconds until the hit lands
 	var follow_through: float = 0.0   # seconds after it, until the animation is over
-	if _announced_kind == "attack" and fig.can_lunge() and not targets.is_empty() and _figures.has(targets[0]):
-		var target_fig: UnitVisual = _figures[targets[0]]
-		var stand_off: float = fig.lunge_distance * fig.figure_scale / 0.65
-		fig.play_lunge(target_fig.position - Vector2(stand_off, 0.0))
-		lead_in = fig.lunge_impact_seconds()
-		follow_through = fig.lunge_total_seconds() - lead_in
+	if _announced_kind == "attack" and fig.can_lunge():
+		var spot: Vector2 = _lunge_spot(fig, targets, party)
+		if spot.is_finite():
+			fig.play_lunge(spot)
+			lead_in = fig.lunge_impact_seconds()
+			follow_through = fig.lunge_total_seconds() - lead_in
 	elif _announced_kind == "alter":
-		if fig.has_persona():
-			# The spell is released when the persona casts; the turn goes on after it has faded away.
-			lead_in = fig.persona_impact_seconds()
-			follow_through = maxf(0.0, fig.persona_total_seconds() - lead_in)
+		if fig.has_alteration():
+			# The spell is released when the alteration casts; the turn goes on after it has faded away.
+			lead_in = fig.alteration_impact_seconds()
+			follow_through = maxf(0.0, fig.alteration_total_seconds() - lead_in)
 		else:
 			lead_in = fig.alter_impact_seconds()
 			follow_through = maxf(0.0, fig.anim_seconds("alter") - lead_in)
@@ -259,6 +262,30 @@ func _on_action_targeted(user: BattleUnit, targets: Array) -> void:
 	_set_active(null)           # the white marker would hang over the empty spot
 	_holding_attacker = true    # keep remembering who attacks until the hit has landed
 	get_tree().create_timer(lead_in + 0.1).timeout.connect(_release_attacker)
+
+## Where a fighter lands to hit `targets`: next to them, on the side it comes from (party members land
+## to the left of the targets, enemies to the right). For several targets it lands in front of the
+## whole group, at the group's average height. Returns Vector2.INF if there is nobody to hit.
+func _lunge_spot(fig: UnitVisual, targets: Array, party: bool) -> Vector2:
+	var target_figs: Array = []
+	for target in targets:
+		if _figures.has(target) and is_instance_valid(_figures[target]):
+			target_figs.append(_figures[target])
+	if target_figs.is_empty():
+		return Vector2.INF
+	var stand_off: float = fig.lunge_distance * fig.figure_scale / 0.65
+	var x: float = target_figs[0].position.x
+	var y: float = 0.0
+	for target_fig in target_figs:
+		y += target_fig.position.y
+		if party:
+			x = minf(x, target_fig.position.x)
+		else:
+			x = maxf(x, target_fig.position.x)
+	y /= target_figs.size()
+	if party:
+		return Vector2(x - stand_off, y)
+	return Vector2(x + stand_off, y)
 
 func _forget_acting() -> void:
 	if _holding_attacker:
@@ -276,7 +303,14 @@ func _release_attacker() -> void:
 ##   Guard      -> the character's "Guard Vfx", on the character
 ## Basic attacks are not handled here: their "Attack Vfx" plays when the hit lands (_show_hit).
 func _on_action_landed(user: BattleUnit, targets: Array, source: Resource) -> void:
-	if not _is_party(user) or not _figures.has(user):
+	if not _figures.has(user):
+		return
+	if not _is_party(user):
+		# An enemy move can have its own "Vfx Hit" on every target. Handy for a spray that hurts nobody:
+		# no HP changes, so the enemy's Attack Vfx would never play. Moves that hurt use the Attack Vfx.
+		var enemy_move: Move = source as Move
+		if enemy_move != null and enemy_move.vfx_hit != null:
+			_play_on_targets(enemy_move.vfx_hit, targets)
 		return
 	if source == null:   # Guard
 		var user_fig: UnitVisual = _figures[user]
@@ -291,6 +325,10 @@ func _on_action_landed(user: BattleUnit, targets: Array, source: Resource) -> vo
 		effect = item.vfx
 	if effect == null:
 		return
+	_play_on_targets(effect, targets)
+
+## Plays an effect scene on every one of these units.
+func _play_on_targets(effect: PackedScene, targets: Array) -> void:
 	for target in targets:
 		if _figures.has(target) and is_instance_valid(_figures[target]):
 			VfxPlayer.play(effect, self, _figures[target].vfx_position())
@@ -324,7 +362,7 @@ func _load_art(unit: BattleUnit, figure: UnitVisual, party: bool) -> void:
 		figure.attack_vfx = template.attack_vfx
 		figure.alter_vfx = template.alter_vfx
 		figure.guard_vfx = template.guard_vfx
-		figure.set_persona(template)   # no persona_frames = no persona
+		figure.set_alteration(template)   # no alteration_frames = no alteration
 		# An animated sprite sheet wins over the single pictures.
 		if template.sprite_frames != null:
 			figure.set_animated_art(template.sprite_frames, false)
@@ -341,6 +379,7 @@ func _load_art(unit: BattleUnit, figure: UnitVisual, party: bool) -> void:
 		_add_texture(textures, "idle", enemy_type.idle_texture)
 		_add_texture(textures, "attack", enemy_type.attack_texture)
 		figure.attack_vfx = enemy_type.attack_vfx
+		figure.art_size = enemy_type.art_size
 	if textures.has("idle"):
 		# art is drawn facing right, so enemies (on the right side) are mirrored
 		figure.set_art(textures, not party)

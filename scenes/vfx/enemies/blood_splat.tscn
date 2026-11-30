@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://8wvpv0d6sfwh"]
+
+[ext_resource type="Texture2D" uid="uid://ctmro5m7wytym" path="res://assets/vfx/enemies/blood_splat.png" id="1_tcmtl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bd4xw"]
+atlas = ExtResource("1_tcmtl")
+region = Rect2(0, 0, 128, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_51up1"]
+atlas = ExtResource("1_tcmtl")
+region = Rect2(128, 0, 128, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u1vjl"]
+atlas = ExtResource("1_tcmtl")
+region = Rect2(256, 0, 128, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3o4is"]
+atlas = ExtResource("1_tcmtl")
+region = Rect2(384, 0, 128, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bsfr1"]
+atlas = ExtResource("1_tcmtl")
+region = Rect2(512, 0, 128, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xgijv"]
+atlas = ExtResource("1_tcmtl")
+region = Rect2(640, 0, 128, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m5ylt"]
+atlas = ExtResource("1_tcmtl")
+region = Rect2(768, 0, 128, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2oq8j"]
+atlas = ExtResource("1_tcmtl")
+region = Rect2(896, 0, 128, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gbbq0"]
+atlas = ExtResource("1_tcmtl")
+region = Rect2(0, 120, 128, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_47vak"]
+atlas = ExtResource("1_tcmtl")
+region = Rect2(128, 120, 128, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mijo1"]
+atlas = ExtResource("1_tcmtl")
+region = Rect2(256, 120, 128, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0jm1v"]
+atlas = ExtResource("1_tcmtl")
+region = Rect2(384, 120, 128, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_80sr6"]
+atlas = ExtResource("1_tcmtl")
+region = Rect2(512, 120, 128, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6f6fc"]
+atlas = ExtResource("1_tcmtl")
+region = Rect2(640, 120, 128, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aifh6"]
+atlas = ExtResource("1_tcmtl")
+region = Rect2(768, 120, 128, 120)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_htemk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bd4xw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_51up1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u1vjl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3o4is")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bsfr1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xgijv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m5ylt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2oq8j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gbbq0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_47vak")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mijo1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0jm1v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_80sr6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6f6fc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aifh6")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 14.29
+}]
+
+[node name="BloodSplat" type="AnimatedSprite2D" unique_id=1997508223]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_htemk")
+frame = 14
+frame_progress = 1.0
+flip_h = true

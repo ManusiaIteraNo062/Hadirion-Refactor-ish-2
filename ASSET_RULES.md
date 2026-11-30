@@ -15,7 +15,7 @@ then open the character's `.tres` (`data/characters/`) or enemy's `.tres`
 | | Alter | for a moment when they use an Alteration (it also blinks) |
 | | Hurt | for a moment when they lose HP, and while being dragged off when defeated |
 | Enemy | Idle | standing around |
-| | Attack | for a moment when they attack (all their moves) |
+| | Attack | when they attack (all their moves): the enemy jumps to its target, shows this picture, and jumps back |
 
 * **Idle is required.** Any other pose you leave empty just shows Idle.
 * **PNG, transparent background.**
@@ -26,6 +26,14 @@ then open the character's `.tres` (`data/characters/`) or enemy's `.tres`
   so a big canvas (e.g. 512 x 768) is fine. To make everyone bigger or smaller, change
   **Art Size** on the root node of `scenes/battle/unit_visual.tscn`.
 * Defeated party member: dragged off to the left. Defeated enemy: fades out.
+* **Enemy Attack picture = jump-and-attack.** An enemy with an Attack picture jumps to its target (to the right of it;
+  for a move that hits several targets, in front of the whole group), shows the Attack picture, and jumps back. The
+  damage shows up when it lands. Tune it on the root node of `scenes/battle/unit_visual.tscn` (*Lunge Distance / Jump
+  Seconds / Jump Height / Hold Seconds*, *Static Attack Seconds*, *Static Impact Seconds*). An enemy with no Attack
+  picture attacks in place.
+* **Art Size** on an enemy's `.tres` makes that one enemy bigger or smaller than the others.
+* **Enemy effects:** *Attack Vfx* on the enemy plays on whoever loses HP; *Vfx Hit* on one of its moves plays on every
+  target of that move (for a move that hurts nobody, such as a spray). Guide: `PANDUAN_MUSUH.md`.
 
 ## 1b. Animated sprite sheets (instead of single pictures)
 A character can use an animated sprite sheet instead of one picture per pose. Helder does
@@ -47,7 +55,7 @@ Animation names matter. Only `idle` is required; a missing one just shows idle.
 * **Basic attack** = jump next to the first target, swing, jump back. The damage shows up when the
   swing reaches *Attack Impact Frame*: the BattleManager waits for it (`visual_lead_in`), and the next
   turn starts when the fighter is home again (`visual_follow_through`). An **Alteration** waits until
-  *Alter Impact Frame* the same way. Enemy turns never wait.
+  *Alter Impact Frame* the same way. Enemies that have an Attack picture wait the same way.
 * Tune it in the Inspector on the root node of `scenes/battle/unit_visual.tscn`: *Anim Size*,
   *Anim Feet Y*, *Lunge Distance / Jump Seconds / Jump Height / Hold Seconds*, *Attack / Alter Impact Frame*.
   Speed and loop of each animation: open the `.tres` and use the SpriteFrames panel at the bottom.
@@ -58,27 +66,27 @@ Animation names matter. Only `idle` is required; a missing one just shows idle.
 * LPC art needs credit: keep `assets/characters/helder/credits/credits.txt` and show it in the game's credits.
 * Check your work: `godot --headless --path . --script res://tests/anim_test.gd` -> ALL PASSED.
 
-## 1c. Persona (the alteration as a see-through figure)
-A character can have a **persona** (like a Stand or a Persona): a see-through figure that appears in front of the
+## 1c. Alteration (the alteration as a see-through figure)
+A character can have a **alteration** (like a Stand or a Alteration): a see-through figure that appears in front of the
 caster every time they use an Alteration, plays its `cast` animation and fades away. Helder's is Oxypetalum
 (`assets/characters/helder/oxypetalum/oxypetalum_frames.tres`). Everything lives in the character's `.tres`,
-group **Persona (alteration)**; step-by-step guide: `PANDUAN_PERSONA.md`.
+group **Alteration (alteration)**; step-by-step guide: `PANDUAN_ALTERATION.md`.
 
 | Setting | What it does |
 |---|---|
-| Persona Frames | SpriteFrames with `cast` (required) and `idle` (optional, plays while it fades in) |
-| Persona Appear Vfx / Persona Vanish Vfx | effect scenes played at the persona when it appears / fades away |
-| Persona Offset | where it stands relative to the character (x = towards the enemies, y = down) |
-| Persona Size / Alpha / Tint | size, how see-through it is (1 = solid), colour tint |
-| Persona Impact Frame | the frame of `cast` where the spell is released: the damage shows up then |
+| Alteration Frames | SpriteFrames with `cast` (required) and `idle` (optional, plays while it fades in) |
+| Alteration Appear Vfx / Alteration Vanish Vfx | effect scenes played at the alteration when it appears / fades away |
+| Alteration Offset | where it stands relative to the character (x = towards the enemies, y = down) |
+| Alteration Size / Alpha / Tint | size, how see-through it is (1 = solid), colour tint |
+| Alteration Impact Frame | the frame of `cast` where the spell is released: the damage shows up then |
 
-* The spell is released at the persona's impact frame, and the next turn starts after the persona has faded away
+* The spell is released at the alteration's impact frame, and the next turn starts after the alteration has faded away
   (the stage asks the BattleManager to wait, the same way as for the jump-and-swing).
-* Fade time and float height are on the root node of `scenes/battle/unit_visual.tscn` (*Persona Fade Seconds*, *Persona Float Height*).
+* Fade time and float height are on the root node of `scenes/battle/unit_visual.tscn` (*Alteration Fade Seconds*, *Alteration Float Height*).
 * The character still plays its own `alter` animation. Give its SpriteFrames an animation called `summon` and that one
-  is used instead whenever there is a persona.
-* A skill's *Vfx Cast* plays on the persona when there is one; *Vfx Hit* still plays on the targets.
-* Check your work: `godot --headless --path . --script res://tests/persona_test.gd` -> ALL PASSED.
+  is used instead whenever there is a alteration.
+* A skill's *Vfx Cast* plays on the alteration when there is one; *Vfx Hit* still plays on the targets.
+* Check your work: `godot --headless --path . --script res://tests/alteration_test.gd` -> ALL PASSED.
 
 ## 2. Effects (VFX)
 Each effect is a scene (`.tscn`). Put them in `assets/vfx/` or `scenes/vfx/`, then drag

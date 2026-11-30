@@ -1,49 +1,45 @@
-[gd_resource type="Resource" script_class="EnemyType" format=3]
+[gd_resource type="Resource" script_class="EnemyType" format=3 uid="uid://bn13i36d5aq6f"]
 
-[ext_resource type="Script" path="res://scripts/data/move.gd" id="1_move"]
-[ext_resource type="Script" path="res://scripts/data/enemy_type.gd" id="2_et"]
-[ext_resource type="Script" path="res://scripts/data/status_application.gd" id="3_sa"]
-[ext_resource type="Texture2D" path="res://assets/enemies/sloppy_altered/idle.png" id="10_idle"]
-[ext_resource type="Texture2D" path="res://assets/enemies/sloppy_altered/attack.png" id="11_attack"]
+[ext_resource type="Script" uid="uid://4xgi717k5nhv" path="res://scripts/data/move.gd" id="1_move"]
+[ext_resource type="Script" uid="uid://cmesy5kbcm4bm" path="res://scripts/data/enemy_type.gd" id="2_et"]
+[ext_resource type="Script" uid="uid://cq4hf5fa0gfoj" path="res://scripts/data/status_application.gd" id="3_sa"]
+[ext_resource type="Texture2D" uid="uid://dw62ev3383cro" path="res://assets/enemies/sloppy_altered/idle.png" id="10_idle"]
+[ext_resource type="Texture2D" uid="uid://cfka54e44r2q4" path="res://assets/enemies/sloppy_altered/attack.png" id="11_attack"]
 [ext_resource type="PackedScene" path="res://scenes/vfx/enemies/slime_splat.tscn" id="12_hitfx"]
 [ext_resource type="PackedScene" path="res://scenes/vfx/enemies/gloop_splash.tscn" id="13_spreadfx"]
 
 [sub_resource type="Resource" id="SA_0"]
 script = ExtResource("3_sa")
-kind = 3
-stacks = 1
 
 [sub_resource type="Resource" id="Move_0"]
 script = ExtResource("1_move")
 move_name = "Slosh"
-description = "Memukul satu target dengan lumpur lengket"
 power = 7
+description = "Memukul satu target dengan lumpur lengket"
 scaling_mult = 0.0
 inflicts = Array[ExtResource("3_sa")]([SubResource("SA_0")])
 
 [sub_resource type="Resource" id="SA_1"]
 script = ExtResource("3_sa")
-kind = 3
 stacks = 3
 
 [sub_resource type="Resource" id="Move_1"]
 script = ExtResource("1_move")
 move_name = "Scatter"
-vfx_hit = ExtResource("13_spreadfx")
-description = "Memercikkan gloop ke seluruh party"
-power = 0
-scaling_mult = 0.0
 target_type = 1
+power = 0
+description = "Memercikkan gloop ke seluruh party"
+scaling_mult = 0.0
 deals_damage = false
-cooldown = 1
 inflicts = Array[ExtResource("3_sa")]([SubResource("SA_1")])
+cooldown = 1
+vfx_hit = ExtResource("13_spreadfx")
 
 [resource]
 script = ExtResource("2_et")
-idle_texture = ExtResource("10_idle")
-attack_texture = ExtResource("11_attack")
-attack_vfx = ExtResource("12_hitfx")
 display_name = "Sloppy Altered"
 health = 155
 moves = Array[ExtResource("1_move")]([SubResource("Move_0"), SubResource("Move_1")])
-ai = 1
+idle_texture = ExtResource("10_idle")
+attack_texture = ExtResource("11_attack")
+attack_vfx = ExtResource("12_hitfx")

@@ -17,7 +17,7 @@ visible = false
 visible = false
 texture_filter = 1
 
-[node name="PersonaSprite" type="AnimatedSprite2D" parent="."]
+[node name="AlterationSprite" type="AnimatedSprite2D" parent="." unique_id=1590914462]
 visible = false
 z_index = 1
 texture_filter = 1
