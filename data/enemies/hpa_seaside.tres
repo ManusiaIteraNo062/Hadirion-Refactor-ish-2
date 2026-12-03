@@ -87,3 +87,4 @@ idle_texture = ExtResource("2_sh6h2")
 attack_texture = ExtResource("1_dm4to")
 attack_vfx = ExtResource("2_kpuhx")
 art_size = 2.5
+jumps_to_target = false

@@ -22,6 +22,7 @@ class_name EnemyType
 @export var attack_vfx: PackedScene
 ## Size of the picture relative to the stick figure (1.0 = same height). Use it for bigger or smaller enemies.
 @export var art_size: float = 1.0
+@export var jumps_to_target = true #true jump false no
 
 # "sloppy_altered": the file name, used for the encyclopedia and the "met" record.
 func enemy_id() -> String:

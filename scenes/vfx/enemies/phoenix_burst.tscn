@@ -1,0 +1,159 @@
+[gd_scene format=3 uid="uid://dmtfsic32jrpl"]
+
+[ext_resource type="Texture2D" uid="uid://cmot7icfhcgp7" path="res://assets/vfx/enemies/phoenix_burst.png" id="1_bghpb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6stmt"]
+atlas = ExtResource("1_bghpb")
+region = Rect2(0, 0, 128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5mnot"]
+atlas = ExtResource("1_bghpb")
+region = Rect2(128, 0, 128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t8iml"]
+atlas = ExtResource("1_bghpb")
+region = Rect2(256, 0, 128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k2wae"]
+atlas = ExtResource("1_bghpb")
+region = Rect2(384, 0, 128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kwwm6"]
+atlas = ExtResource("1_bghpb")
+region = Rect2(512, 0, 128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nn6ha"]
+atlas = ExtResource("1_bghpb")
+region = Rect2(640, 0, 128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lbepr"]
+atlas = ExtResource("1_bghpb")
+region = Rect2(768, 0, 128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qyhmg"]
+atlas = ExtResource("1_bghpb")
+region = Rect2(896, 0, 128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f3qkc"]
+atlas = ExtResource("1_bghpb")
+region = Rect2(0, 112, 128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gclq2"]
+atlas = ExtResource("1_bghpb")
+region = Rect2(128, 112, 128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ij637"]
+atlas = ExtResource("1_bghpb")
+region = Rect2(256, 112, 128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ikn3p"]
+atlas = ExtResource("1_bghpb")
+region = Rect2(384, 112, 128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_euxmd"]
+atlas = ExtResource("1_bghpb")
+region = Rect2(512, 112, 128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t0cbr"]
+atlas = ExtResource("1_bghpb")
+region = Rect2(640, 112, 128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uh850"]
+atlas = ExtResource("1_bghpb")
+region = Rect2(768, 112, 128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_snwe2"]
+atlas = ExtResource("1_bghpb")
+region = Rect2(896, 112, 128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_46gfh"]
+atlas = ExtResource("1_bghpb")
+region = Rect2(0, 224, 128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_atld2"]
+atlas = ExtResource("1_bghpb")
+region = Rect2(128, 224, 128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_olqux"]
+atlas = ExtResource("1_bghpb")
+region = Rect2(256, 224, 128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ag4a2"]
+atlas = ExtResource("1_bghpb")
+region = Rect2(384, 224, 128, 112)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_htemk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6stmt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5mnot")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t8iml")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k2wae")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kwwm6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nn6ha")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lbepr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qyhmg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f3qkc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gclq2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ij637")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ikn3p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_euxmd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t0cbr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uh850")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_snwe2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_46gfh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_atld2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_olqux")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ag4a2")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 14.49
+}]
+
+[node name="PhoenixBurst" type="AnimatedSprite2D" unique_id=1393288762]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_htemk")
+frame = 19
+frame_progress = 1.0
+offset = Vector2(0, 10)

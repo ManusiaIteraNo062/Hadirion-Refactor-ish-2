@@ -82,6 +82,7 @@ var _anchor: Marker2D
 var _pose_tween: Tween
 var _lunge_tween: Tween
 var _lunging: bool = false
+var lunge_enabled = true #false: no
 var _alteration_frames: SpriteFrames   # the alteration's sprite sheet (null = no alteration)
 var _alteration: AnimatedSprite2D
 var _alteration_tween: Tween
@@ -209,6 +210,8 @@ func flicker(times: int = 3) -> void:
 ## True if this fighter can do the jump-and-swing: an animated fighter needs an "attack" animation,
 ## one with single pictures needs an "attack" picture.
 func can_lunge() -> bool:
+	if not lunge_enabled:
+		return false
 	if _frames != null:
 		return _frames.has_animation("attack")
 	return _textures.has("attack")

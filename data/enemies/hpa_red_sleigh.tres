@@ -1,62 +1,71 @@
-[gd_resource type="Resource" script_class="EnemyType" format=3]
+[gd_resource type="Resource" script_class="EnemyType" format=3 uid="uid://sawbmes2rypn"]
 
-[ext_resource type="Script" path="res://scripts/data/move.gd" id="1_move"]
-[ext_resource type="Script" path="res://scripts/data/enemy_type.gd" id="2_et"]
-[ext_resource type="Script" path="res://scripts/data/status_application.gd" id="3_sa"]
-
-[sub_resource type="Resource" id="SA_0"]
-script = ExtResource("3_sa")
-kind = 3
-stacks = 6
+[ext_resource type="Texture2D" uid="uid://bb7xotmod8uvn" path="res://assets/enemies/hpa_red_sleigh/attack.png" id="1_0symm"]
+[ext_resource type="Script" uid="uid://4xgi717k5nhv" path="res://scripts/data/move.gd" id="1_move"]
+[ext_resource type="PackedScene" uid="uid://i7fswb58w2xd" path="res://scenes/vfx/enemies/air_burst.tscn" id="2_a0hha"]
+[ext_resource type="Script" uid="uid://cmesy5kbcm4bm" path="res://scripts/data/enemy_type.gd" id="2_et"]
+[ext_resource type="Texture2D" uid="uid://5revj27hywtm" path="res://assets/enemies/hpa_red_sleigh/idle.png" id="2_ro1s2"]
+[ext_resource type="Script" uid="uid://cq4hf5fa0gfoj" path="res://scripts/data/status_application.gd" id="3_sa"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/enemies/gloop_splash.tscn" id="6_denjt"]
+[ext_resource type="PackedScene" uid="uid://8wvpv0d6sfwh" path="res://scenes/vfx/enemies/blood_splat.tscn" id="7_62agg"]
+[ext_resource type="PackedScene" uid="uid://llxgfbgics2q" path="res://scenes/vfx/enemies/time_stop.tscn" id="8_62agg"]
+[ext_resource type="PackedScene" uid="uid://cr445wcleddlb" path="res://scenes/vfx/enemies/vacuum_pull.tscn" id="9_xrkgy"]
 
 [sub_resource type="Resource" id="SA_1"]
 script = ExtResource("3_sa")
 kind = 6
 
+[sub_resource type="Resource" id="SA_0"]
+script = ExtResource("3_sa")
+stacks = 6
+
 [sub_resource type="Resource" id="Move_0"]
 script = ExtResource("1_move")
 move_name = "Peace to All"
-description = "Waktu melambat untuknya, sementara gloop menimpa semua orang"
-power = 3
-scaling_mult = 0.0
 target_type = 1
+power = 3
+description = "Waktu melambat untuknya, sementara gloop menimpa semua orang"
+scaling_mult = 0.0
 inflicts = Array[ExtResource("3_sa")]([SubResource("SA_0")])
 grants_self = Array[ExtResource("3_sa")]([SubResource("SA_1")])
+vfx_hit = ExtResource("6_denjt")
 
 [sub_resource type="Resource" id="Move_1"]
 script = ExtResource("1_move")
 move_name = "Thrashing"
-description = "Mengamuk dua kali ke seluruh party"
+target_type = 1
 power = 13
+description = "Mengamuk dua kali ke seluruh party"
 scaling_mult = 0.0
 hits = 2
-target_type = 1
 cooldown = 2
+vfx_hit = ExtResource("7_62agg")
 
 [sub_resource type="Resource" id="Move_2"]
 script = ExtResource("1_move")
 move_name = "Clockwatch"
-description = "Menghentikan waktu satu target"
 power = 22
+description = "Menghentikan waktu satu target"
 scaling_mult = 0.0
 stun_turns = 1
-cooldown = 1
 effects_ignore_dodge = true
+cooldown = 1
+vfx_hit = ExtResource("8_62agg")
 
 [sub_resource type="Resource" id="SA_2"]
 script = ExtResource("3_sa")
 kind = 4
-stacks = 1
 
 [sub_resource type="Resource" id="Move_3"]
 script = ExtResource("1_move")
 move_name = "Trumpet"
-description = "Meniup terompet yang menguras Energy seluruh party"
-power = 0
-scaling_mult = 0.0
 target_type = 1
+power = 0
+description = "Meniup terompet yang menguras Energy seluruh party"
+scaling_mult = 0.0
 deals_damage = false
 inflicts = Array[ExtResource("3_sa")]([SubResource("SA_2")])
+vfx_hit = ExtResource("9_xrkgy")
 
 [resource]
 script = ExtResource("2_et")
@@ -66,3 +75,8 @@ moves = Array[ExtResource("1_move")]([SubResource("Move_0"), SubResource("Move_1
 ai = 2
 actions_per_turn = 2
 is_boss = true
+idle_texture = ExtResource("2_ro1s2")
+attack_texture = ExtResource("1_0symm")
+attack_vfx = ExtResource("2_a0hha")
+art_size = 2.5
+jumps_to_target = false

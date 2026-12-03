@@ -380,6 +380,7 @@ func _load_art(unit: BattleUnit, figure: UnitVisual, party: bool) -> void:
 		_add_texture(textures, "attack", enemy_type.attack_texture)
 		figure.attack_vfx = enemy_type.attack_vfx
 		figure.art_size = enemy_type.art_size
+		figure.lunge_enabled = enemy_type.jumps_to_target
 	if textures.has("idle"):
 		# art is drawn facing right, so enemies (on the right side) are mirrored
 		figure.set_art(textures, not party)
