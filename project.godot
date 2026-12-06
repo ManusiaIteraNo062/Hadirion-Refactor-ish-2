@@ -22,7 +22,7 @@ window/stretch/aspect="expand"
 
 [editor]
 
-script/search_in_file_extensions=PackedStringArray("gd", "gdshader", "tscn", "tres", "md")
+script/search_in_file_extensions=PackedStringArray("gd", "gdshader", "tscn", "tres", "md", "txt")
 
 [physics]
 

@@ -60,7 +60,8 @@ func _apply_portrait(box: PanelContainer, line: DialogueLine) -> void:
 	style.bg_color = line.placeholder_color.darkened(0.35)
 	style.set_border_width_all(3)
 	style.border_color = Color(1, 1, 1, 0.85)
-	style.set_corner_radius_all(14)
+	style.set_corner_radius_all(3)
+	style.set_content_margin_all(3)
 	box.add_theme_stylebox_override("panel", style)
 
 	var initial: Label = box.get_node("Initial")
