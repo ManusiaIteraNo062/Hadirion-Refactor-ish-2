@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://67g7eb0234lh"]
+
+[ext_resource type="Texture2D" uid="uid://g4wyoo5r74hb" path="res://assets/vfx/enemies/fire_cast.png" id="1_d6js3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5n54b"]
+atlas = ExtResource("1_d6js3")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v7pgu"]
+atlas = ExtResource("1_d6js3")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qf3h0"]
+atlas = ExtResource("1_d6js3")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gpcpq"]
+atlas = ExtResource("1_d6js3")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1fv8"]
+atlas = ExtResource("1_d6js3")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n11np"]
+atlas = ExtResource("1_d6js3")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hlmwi"]
+atlas = ExtResource("1_d6js3")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ovh60"]
+atlas = ExtResource("1_d6js3")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mf547"]
+atlas = ExtResource("1_d6js3")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5qirc"]
+atlas = ExtResource("1_d6js3")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a4s5l"]
+atlas = ExtResource("1_d6js3")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_esrwb"]
+atlas = ExtResource("1_d6js3")
+region = Rect2(192, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qnld8"]
+atlas = ExtResource("1_d6js3")
+region = Rect2(256, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_40l71"]
+atlas = ExtResource("1_d6js3")
+region = Rect2(320, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_101mk"]
+atlas = ExtResource("1_d6js3")
+region = Rect2(384, 64, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_htemk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5n54b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v7pgu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qf3h0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gpcpq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1fv8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n11np")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hlmwi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ovh60")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mf547")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5qirc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a4s5l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_esrwb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qnld8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_40l71")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_101mk")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 14.49
+}]
+
+[node name="FireCast" type="AnimatedSprite2D" unique_id=827966207]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_htemk")
+frame = 14
+frame_progress = 1.0
+flip_h = true

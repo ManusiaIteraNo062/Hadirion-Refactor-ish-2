@@ -1,34 +1,39 @@
-[gd_resource type="Resource" script_class="EnemyType" format=3]
+[gd_resource type="Resource" script_class="EnemyType" format=3 uid="uid://dbbu8ncam1yh4"]
 
-[ext_resource type="Script" path="res://scripts/data/move.gd" id="1_move"]
-[ext_resource type="Script" path="res://scripts/data/enemy_type.gd" id="2_et"]
-[ext_resource type="Script" path="res://scripts/data/status_application.gd" id="3_sa"]
+[ext_resource type="Texture2D" uid="uid://bqxtbx7e36j3o" path="res://assets/enemies/faraway_altered/attack.png" id="1_6j38r"]
+[ext_resource type="Script" uid="uid://4xgi717k5nhv" path="res://scripts/data/move.gd" id="1_move"]
+[ext_resource type="PackedScene" uid="uid://dsnxypf6dfvj8" path="res://scenes/vfx/enemies/acid_glob_impact.tscn" id="2_2x7hb"]
+[ext_resource type="Texture2D" uid="uid://4yvemqu8l1wy" path="res://assets/enemies/faraway_altered/idle.png" id="2_5njyw"]
+[ext_resource type="Script" uid="uid://cmesy5kbcm4bm" path="res://scripts/data/enemy_type.gd" id="2_et"]
+[ext_resource type="Script" uid="uid://cq4hf5fa0gfoj" path="res://scripts/data/status_application.gd" id="3_sa"]
 
 [sub_resource type="Resource" id="Move_0"]
 script = ExtResource("1_move")
 move_name = "Gloop Rain"
-description = "Melempar gumpalan gloop dari kejauhan"
 power = 11
+description = "Melempar gumpalan gloop dari kejauhan"
 scaling_mult = 0.0
 
 [sub_resource type="Resource" id="SA_0"]
 script = ExtResource("3_sa")
 kind = 4
-stacks = 1
 
 [sub_resource type="Resource" id="Move_1"]
 script = ExtResource("1_move")
 move_name = "Heavy Rain"
-description = "Menghujani seluruh party, membuat Alteration lebih mahal"
-power = 8
-scaling_mult = 0.0
 target_type = 1
-cooldown = 2
+power = 8
+description = "Menghujani seluruh party, membuat Alteration lebih mahal"
+scaling_mult = 0.0
 inflicts = Array[ExtResource("3_sa")]([SubResource("SA_0")])
+cooldown = 2
 
 [resource]
 script = ExtResource("2_et")
 display_name = "Faraway Altered"
 health = 95
 moves = Array[ExtResource("1_move")]([SubResource("Move_0"), SubResource("Move_1")])
-ai = 1
+idle_texture = ExtResource("2_5njyw")
+attack_texture = ExtResource("1_6j38r")
+attack_vfx = ExtResource("2_2x7hb")
+jumps_to_target = false

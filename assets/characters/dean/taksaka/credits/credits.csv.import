@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://ccus8lmebxb8"
+
+[deps]
+
+files=["res://assets/characters/dean/taksaka/credits/credits.notes.translation", "res://assets/characters/dean/taksaka/credits/credits.authors.translation", "res://assets/characters/dean/taksaka/credits/credits.licenses.translation", "res://assets/characters/dean/taksaka/credits/credits.urls.translation"]
+
+source_file="res://assets/characters/dean/taksaka/credits/credits.csv"
+dest_files=["res://assets/characters/dean/taksaka/credits/credits.notes.translation", "res://assets/characters/dean/taksaka/credits/credits.authors.translation", "res://assets/characters/dean/taksaka/credits/credits.licenses.translation", "res://assets/characters/dean/taksaka/credits/credits.urls.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

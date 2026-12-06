@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://bw0hq8wwhtgav"]
+
+[ext_resource type="Texture2D" uid="uid://g4j7j3dkyfnw" path="res://assets/vfx/enemies/crater_impact.png" id="1_bnuhu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5bs0x"]
+atlas = ExtResource("1_bnuhu")
+region = Rect2(0, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2mtxa"]
+atlas = ExtResource("1_bnuhu")
+region = Rect2(96, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_del27"]
+atlas = ExtResource("1_bnuhu")
+region = Rect2(192, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ha0od"]
+atlas = ExtResource("1_bnuhu")
+region = Rect2(288, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v2evg"]
+atlas = ExtResource("1_bnuhu")
+region = Rect2(384, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q2l36"]
+atlas = ExtResource("1_bnuhu")
+region = Rect2(480, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pcvah"]
+atlas = ExtResource("1_bnuhu")
+region = Rect2(576, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8mlrp"]
+atlas = ExtResource("1_bnuhu")
+region = Rect2(672, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aky3h"]
+atlas = ExtResource("1_bnuhu")
+region = Rect2(0, 64, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wvmgr"]
+atlas = ExtResource("1_bnuhu")
+region = Rect2(96, 64, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_21tfg"]
+atlas = ExtResource("1_bnuhu")
+region = Rect2(192, 64, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wkwcc"]
+atlas = ExtResource("1_bnuhu")
+region = Rect2(288, 64, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pto10"]
+atlas = ExtResource("1_bnuhu")
+region = Rect2(384, 64, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rw0yy"]
+atlas = ExtResource("1_bnuhu")
+region = Rect2(480, 64, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f8c8l"]
+atlas = ExtResource("1_bnuhu")
+region = Rect2(576, 64, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bv5cs"]
+atlas = ExtResource("1_bnuhu")
+region = Rect2(672, 64, 96, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_htemk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5bs0x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2mtxa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_del27")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ha0od")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v2evg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q2l36")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pcvah")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8mlrp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aky3h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wvmgr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_21tfg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wkwcc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pto10")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rw0yy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f8c8l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bv5cs")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 14.49
+}]
+
+[node name="CraterImpact" type="AnimatedSprite2D" unique_id=2110910830]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_htemk")
+frame = 15
+frame_progress = 1.0
+offset = Vector2(0, 16.5)

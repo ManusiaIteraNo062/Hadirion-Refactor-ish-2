@@ -21,6 +21,8 @@ class_name Mission
 # Optional picture behind the title card. Empty = a plain placeholder background.
 # (Or just drop a title_bg.png into the mission folder and it is picked up.)
 @export var title_background: Texture2D
+@export var story_background: Texture2D
+@export var battle_background: Texture2D
 
 # Enemy groups, in order. The GDD wants 2 / 3 / 1 waves for the three levels;
 # game_flow currently plays wave 0 only until multi-wave combat exists.

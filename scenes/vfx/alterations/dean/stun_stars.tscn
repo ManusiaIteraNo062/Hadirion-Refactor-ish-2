@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://m6kgsixnp3jw"]
+
+[ext_resource type="Texture2D" uid="uid://dshtescs73mrq" path="res://assets/vfx/alterations/dean/stun_stars.png" id="1_7keox"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ibikc"]
+atlas = ExtResource("1_7keox")
+region = Rect2(0, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_buqg3"]
+atlas = ExtResource("1_7keox")
+region = Rect2(48, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wd8l3"]
+atlas = ExtResource("1_7keox")
+region = Rect2(96, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dwb75"]
+atlas = ExtResource("1_7keox")
+region = Rect2(144, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ut17r"]
+atlas = ExtResource("1_7keox")
+region = Rect2(192, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ggs8"]
+atlas = ExtResource("1_7keox")
+region = Rect2(240, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_agyn6"]
+atlas = ExtResource("1_7keox")
+region = Rect2(288, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pdsl5"]
+atlas = ExtResource("1_7keox")
+region = Rect2(336, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gqdwo"]
+atlas = ExtResource("1_7keox")
+region = Rect2(0, 32, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wvifi"]
+atlas = ExtResource("1_7keox")
+region = Rect2(48, 32, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oa2d8"]
+atlas = ExtResource("1_7keox")
+region = Rect2(96, 32, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g2v0m"]
+atlas = ExtResource("1_7keox")
+region = Rect2(144, 32, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fsrxk"]
+atlas = ExtResource("1_7keox")
+region = Rect2(192, 32, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0c57l"]
+atlas = ExtResource("1_7keox")
+region = Rect2(240, 32, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lvxpe"]
+atlas = ExtResource("1_7keox")
+region = Rect2(288, 32, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thgdu"]
+atlas = ExtResource("1_7keox")
+region = Rect2(336, 32, 48, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_htemk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ibikc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_buqg3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wd8l3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dwb75")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ut17r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ggs8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_agyn6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pdsl5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gqdwo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wvifi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oa2d8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g2v0m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fsrxk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0c57l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lvxpe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thgdu")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 13.3
+}]
+
+[node name="StunStars" type="AnimatedSprite2D" unique_id=1436413522]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_htemk")
+frame_progress = 0.7517888
+offset = Vector2(0, -24)

@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="Mission" format=3]
+[gd_resource type="Resource" script_class="Mission" format=3 uid="uid://kuo86ikena3l"]
 
-[ext_resource type="Script" path="res://scripts/data/mission.gd" id="1_m"]
-[ext_resource type="Script" path="res://scripts/data/enemy_wave.gd" id="2_wave"]
-[ext_resource type="Script" path="res://scripts/data/enemy_type.gd" id="3_et"]
-[ext_resource type="Resource" path="res://data/enemies/hpa_seaside.tres" id="e_hpa_seaside"]
-[ext_resource type="Resource" path="res://data/enemies/sloppy_altered.tres" id="e_sloppy_altered"]
+[ext_resource type="Script" uid="uid://cd30y8g6s1d4k" path="res://scripts/data/mission.gd" id="1_m"]
+[ext_resource type="Texture2D" uid="uid://cjuyr6btd15u8" path="res://assets/backgrounds/battle/seaside.png" id="1_sox18"]
+[ext_resource type="Script" uid="uid://bcxtmw0u46nsa" path="res://scripts/data/enemy_wave.gd" id="2_wave"]
+[ext_resource type="Script" uid="uid://cmesy5kbcm4bm" path="res://scripts/data/enemy_type.gd" id="3_et"]
+[ext_resource type="Resource" uid="uid://dk1jeccgu6hb1" path="res://data/enemies/hpa_seaside.tres" id="e_hpa_seaside"]
+[ext_resource type="Resource" uid="uid://bn13i36d5aq6f" path="res://data/enemies/sloppy_altered.tres" id="e_sloppy_altered"]
 
 [sub_resource type="Resource" id="Wave_0"]
 script = ExtResource("2_wave")
@@ -19,4 +20,5 @@ summary = "Penampakan High Priority Altered secara langsung"
 chapter_label = "Misi 3"
 location = "PESISIRAN DAERAH BANGKA BELITUNG"
 fragment_reward = 250
+battle_background = ExtResource("1_sox18")
 waves = Array[ExtResource("2_wave")]([SubResource("Wave_0")])

@@ -11,6 +11,7 @@ enum Side { LEFT, RIGHT }
 @export_multiline var text: String = ""
 @export_enum("Left", "Right") var side: int = 0 # Side.LEFT / Side.RIGHT
 @export var portrait: Texture2D # optional - placeholder is used when null
+@export var background: Texture2D
 @export var placeholder_color: Color = Color(0.6, 0.6, 0.6)
 
 static func make(p_speaker: String, p_text: String, p_side: int = 0, p_color: Color = Color(0.6, 0.6, 0.6)) -> DialogueLine:

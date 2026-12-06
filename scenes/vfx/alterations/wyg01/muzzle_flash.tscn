@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://cbu1vg6jwuuss"]
+
+[ext_resource type="Texture2D" uid="uid://nskuysyav4vj" path="res://assets/vfx/alterations/wyg01/muzzle_flash.png" id="1_hjmnf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u2j3e"]
+atlas = ExtResource("1_hjmnf")
+region = Rect2(0, 0, 40, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v4tbs"]
+atlas = ExtResource("1_hjmnf")
+region = Rect2(40, 0, 40, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qqupm"]
+atlas = ExtResource("1_hjmnf")
+region = Rect2(80, 0, 40, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qdymv"]
+atlas = ExtResource("1_hjmnf")
+region = Rect2(120, 0, 40, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5nq1o"]
+atlas = ExtResource("1_hjmnf")
+region = Rect2(160, 0, 40, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2dq3g"]
+atlas = ExtResource("1_hjmnf")
+region = Rect2(200, 0, 40, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_60dn3"]
+atlas = ExtResource("1_hjmnf")
+region = Rect2(240, 0, 40, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i8kvg"]
+atlas = ExtResource("1_hjmnf")
+region = Rect2(280, 0, 40, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hruan"]
+atlas = ExtResource("1_hjmnf")
+region = Rect2(0, 28, 40, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8qsn"]
+atlas = ExtResource("1_hjmnf")
+region = Rect2(40, 28, 40, 28)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_htemk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u2j3e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v4tbs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qqupm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qdymv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5nq1o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2dq3g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_60dn3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i8kvg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hruan")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a8qsn")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 16.7
+}]
+
+[node name="MuzzleFlash" type="AnimatedSprite2D" unique_id=847657797]
+texture_filter = 1
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_htemk")
+frame = 9
+frame_progress = 1.0
+offset = Vector2(24, 4)

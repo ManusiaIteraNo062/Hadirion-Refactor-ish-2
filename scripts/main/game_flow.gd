@@ -87,6 +87,7 @@ func _show_only(screen) -> void:
 	screen.refresh(_state)
 	screen.visible = true
 	screen.focus_first()
+	Music.play("title" if screen == _title else "menu")
 
 func _switch_to(screen) -> void:
 	if _busy:
@@ -169,10 +170,11 @@ func _on_mission_selected(mission: Mission) -> void:
 	if mission.location != "":
 		sub_parts.append(mission.location)
 	await _fader.title_card(mission.title, "  -  ".join(sub_parts), 1.8, mission.title_background)
+	Music.play_for_mission(mission, "dialogue")
 
 	# 2) Pre-battle cutscene (fade-in runs while the dialogue starts).
 	_fader.fade_in(0.5)
-	await _dialogue.play(mission.intro_lines)
+	await _dialogue.play(mission.intro_lines, mission.story_background)
 
 	# 3) Battle (builds under black, reveals, ends with a fade to black).
 	await _fader.fade_out(0.4)
@@ -181,9 +183,10 @@ func _on_mission_selected(mission: Mission) -> void:
 		won = await _run_battle(mission)
 
 	# 4) Post-battle cutscene, then rewards on a win.
+	Music.play_for_mission(mission, "dialogue")
 	_fader.fade_in(0.5)
 	if won:
-		await _dialogue.play(mission.victory_lines)
+		await _dialogue.play(mission.victory_lines, mission.story_background)
 		await _give_rewards(mission)
 	else:
 		await _dialogue.play(mission.defeat_lines)
@@ -212,6 +215,7 @@ func _run_battle(mission: Mission, training: bool = false) -> bool:
 	_battle_root = Node.new()
 	_battle_root.name = "Battle"
 	add_child(_battle_root)
+	Music.play_for_mission(mission, "battle")
 
 	_battle_won = false
 	_battle_done = false
@@ -231,6 +235,7 @@ func _run_battle(mission: Mission, training: bool = false) -> bool:
 	_load_inventory(bm)
 
 	bm.battle_ended.connect(func(player_won: bool):
+		Music.stop(0.8)
 		_battle_won = player_won
 		_battle_done = true
 		_battle_finished.emit()
@@ -251,6 +256,7 @@ func _run_battle(mission: Mission, training: bool = false) -> bool:
 
 	var stage := BattleStage.new()
 	stage.battle_manager = bm
+	stage.background = mission.battle_background if mission.battle_background != null else mission.story_background
 	_battle_root.add_child(stage)
 
 	await _fader.fade_in(0.4)

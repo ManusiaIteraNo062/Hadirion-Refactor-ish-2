@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="Skill" format=3]
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://bs24a33bdfbgs"]
 
-[ext_resource type="Script" path="res://scripts/data/move.gd" id="1_tkp3y"]
-[ext_resource type="Script" path="res://scripts/data/status_application.gd" id="2_hut4b"]
-[ext_resource type="Script" path="res://scripts/data/skill.gd" id="3_mkax3"]
+[ext_resource type="Script" uid="uid://4xgi717k5nhv" path="res://scripts/data/move.gd" id="1_tkp3y"]
+[ext_resource type="Script" uid="uid://cq4hf5fa0gfoj" path="res://scripts/data/status_application.gd" id="2_hut4b"]
+[ext_resource type="Script" uid="uid://bbtkgrdsj2rct" path="res://scripts/data/skill.gd" id="3_mkax3"]
+[ext_resource type="PackedScene" uid="uid://cfp5tuoeoeou" path="res://scenes/vfx/alterations/dean/whip_crack_3x.tscn" id="4_hut4b"]
 
 [sub_resource type="Resource" id="Resource_c8pm5"]
 script = ExtResource("1_tkp3y")
@@ -28,3 +29,4 @@ summary = "Tiga cambukan rantai berturut-turut ke satu musuh."
 formula = "Damage = 13 + (Strength / 2), sebanyak 3 kali. Jika HP target di bawah 30% setelah pukulan terakhir, Dean mendapat Energized."
 moves = Array[ExtResource("1_tkp3y")]([SubResource("Resource_c8pm5")])
 sort_order = 13
+vfx_hit = ExtResource("4_hut4b")

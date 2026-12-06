@@ -1,41 +1,44 @@
-[gd_resource type="Resource" script_class="EnemyType" format=3]
+[gd_resource type="Resource" script_class="EnemyType" format=3 uid="uid://dfm08fy666pyo"]
 
-[ext_resource type="Script" path="res://scripts/data/move.gd" id="1_move"]
-[ext_resource type="Script" path="res://scripts/data/enemy_type.gd" id="2_et"]
-[ext_resource type="Script" path="res://scripts/data/status_application.gd" id="3_sa"]
+[ext_resource type="Script" uid="uid://4xgi717k5nhv" path="res://scripts/data/move.gd" id="1_move"]
+[ext_resource type="Script" uid="uid://cmesy5kbcm4bm" path="res://scripts/data/enemy_type.gd" id="2_et"]
+[ext_resource type="Script" uid="uid://cq4hf5fa0gfoj" path="res://scripts/data/status_application.gd" id="3_sa"]
+[ext_resource type="Texture2D" uid="uid://cwuau6w6ntdx4" path="res://assets/enemies/aggressive_altered/idle.png" id="10_idle"]
+[ext_resource type="Texture2D" uid="uid://ghgu584dcc13" path="res://assets/enemies/aggressive_altered/attack.png" id="11_attack"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/enemies/shadow_claw.tscn" id="12_hitfx"]
 
 [sub_resource type="Resource" id="SA_0"]
 script = ExtResource("3_sa")
-kind = 3
 stacks = 2
 
 [sub_resource type="Resource" id="Move_0"]
 script = ExtResource("1_move")
 move_name = "Clawing"
-description = "Mencakar dua kali ke satu target"
 power = 4
+description = "Mencakar dua kali ke satu target"
 scaling_mult = 0.0
 hits = 2
-inflicts_per_hit = false
 inflicts = Array[ExtResource("3_sa")]([SubResource("SA_0")])
+inflicts_per_hit = false
 
 [sub_resource type="Resource" id="SA_1"]
 script = ExtResource("3_sa")
-kind = 3
 stacks = 3
 
 [sub_resource type="Resource" id="Move_1"]
 script = ExtResource("1_move")
 move_name = "Hewing"
-description = "Membacok keras satu target"
 power = 11
+description = "Membacok keras satu target"
 scaling_mult = 0.0
-cooldown = 1
 inflicts = Array[ExtResource("3_sa")]([SubResource("SA_1")])
+cooldown = 1
 
 [resource]
 script = ExtResource("2_et")
 display_name = "Aggressive Altered"
 health = 95
 moves = Array[ExtResource("1_move")]([SubResource("Move_0"), SubResource("Move_1")])
-ai = 1
+idle_texture = ExtResource("10_idle")
+attack_texture = ExtResource("11_attack")
+attack_vfx = ExtResource("12_hitfx")

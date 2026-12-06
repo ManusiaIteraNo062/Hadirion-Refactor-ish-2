@@ -3,7 +3,9 @@
 [ext_resource type="Script" uid="uid://jyr2afgrfuff" path="res://scripts/data/character_template.gd" id="1_cn4tj"]
 [ext_resource type="PackedScene" uid="uid://c20ebppb1yoec" path="res://scenes/vfx/attack/hit_spark.tscn" id="1_gei5q"]
 [ext_resource type="SpriteFrames" uid="uid://ymnj7x5pqd78" path="res://assets/characters/helder/helder_frames.tres" id="2_frames"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/alterations/helder/vanish_light.tscn" id="2_gx12p"]
 [ext_resource type="PackedScene" uid="uid://ca70e45gca54o" path="res://scenes/vfx/guard/block_guard.tscn" id="2_vks2h"]
+[ext_resource type="SpriteFrames" uid="uid://k8kag24nx32v" path="res://assets/characters/helder/oxypetalum/oxypetalum_frames.tres" id="20_alteration"]
 
 [resource]
 script = ExtResource("1_cn4tj")
@@ -17,3 +19,5 @@ color = Color(0.3, 0.75, 0.8, 1)
 sprite_frames = ExtResource("2_frames")
 attack_vfx = ExtResource("1_gei5q")
 guard_vfx = ExtResource("2_vks2h")
+alteration_frames = ExtResource("20_alteration")
+alteration_vanish_vfx = ExtResource("2_gx12p")

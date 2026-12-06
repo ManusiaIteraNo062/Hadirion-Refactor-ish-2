@@ -1,8 +1,10 @@
-[gd_resource type="Resource" script_class="Skill" format=3]
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://c7ftqctu5n4bl"]
 
-[ext_resource type="Script" path="res://scripts/data/move.gd" id="1_fqiby"]
-[ext_resource type="Script" path="res://scripts/data/status_application.gd" id="2_r3vg6"]
-[ext_resource type="Script" path="res://scripts/data/skill.gd" id="3_bkgkw"]
+[ext_resource type="Script" uid="uid://4xgi717k5nhv" path="res://scripts/data/move.gd" id="1_fqiby"]
+[ext_resource type="Script" uid="uid://cq4hf5fa0gfoj" path="res://scripts/data/status_application.gd" id="2_r3vg6"]
+[ext_resource type="Script" uid="uid://bbtkgrdsj2rct" path="res://scripts/data/skill.gd" id="3_bkgkw"]
+[ext_resource type="PackedScene" uid="uid://cbu1vg6jwuuss" path="res://scenes/vfx/alterations/wyg01/muzzle_flash.tscn" id="4_r3vg6"]
+[ext_resource type="PackedScene" uid="uid://cw4t86mymtdvm" path="res://scenes/vfx/alterations/wyg01/plasma_impact.tscn" id="5_bkgkw"]
 
 [sub_resource type="Resource" id="Resource_5s2wt"]
 script = ExtResource("1_fqiby")
@@ -57,3 +59,5 @@ summary = "Menembakkan meriam; makin banyak Energy yang disalurkan, makin dahsya
 formula = "Damage = (Capability / 2) x Energy yang dipakai. Tambahan +20 damage jika memakai 4 Energy atau lebih."
 moves = Array[ExtResource("1_fqiby")]([SubResource("Resource_5s2wt"), SubResource("Resource_aw2in"), SubResource("Resource_3kdlx"), SubResource("Resource_c8vnw")])
 sort_order = 15
+vfx_cast = ExtResource("4_r3vg6")
+vfx_hit = ExtResource("5_bkgkw")

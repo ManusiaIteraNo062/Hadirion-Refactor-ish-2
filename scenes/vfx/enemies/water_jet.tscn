@@ -1,0 +1,160 @@
+[gd_scene format=3 uid="uid://bvfhe2y1eejld"]
+
+[ext_resource type="Texture2D" uid="uid://41qmh4vs6j1g" path="res://assets/vfx/enemies/water_jet.png" id="1_prkxg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ro6c"]
+atlas = ExtResource("1_prkxg")
+region = Rect2(0, 0, 136, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g8jux"]
+atlas = ExtResource("1_prkxg")
+region = Rect2(136, 0, 136, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ctmkh"]
+atlas = ExtResource("1_prkxg")
+region = Rect2(272, 0, 136, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3m85"]
+atlas = ExtResource("1_prkxg")
+region = Rect2(408, 0, 136, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e8wpn"]
+atlas = ExtResource("1_prkxg")
+region = Rect2(544, 0, 136, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b7osb"]
+atlas = ExtResource("1_prkxg")
+region = Rect2(680, 0, 136, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uv5ik"]
+atlas = ExtResource("1_prkxg")
+region = Rect2(816, 0, 136, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pjx6s"]
+atlas = ExtResource("1_prkxg")
+region = Rect2(952, 0, 136, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ukb3d"]
+atlas = ExtResource("1_prkxg")
+region = Rect2(0, 62, 136, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d7pm3"]
+atlas = ExtResource("1_prkxg")
+region = Rect2(136, 62, 136, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ac50"]
+atlas = ExtResource("1_prkxg")
+region = Rect2(272, 62, 136, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_72wu4"]
+atlas = ExtResource("1_prkxg")
+region = Rect2(408, 62, 136, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cbs2m"]
+atlas = ExtResource("1_prkxg")
+region = Rect2(544, 62, 136, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_47bag"]
+atlas = ExtResource("1_prkxg")
+region = Rect2(680, 62, 136, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bnooo"]
+atlas = ExtResource("1_prkxg")
+region = Rect2(816, 62, 136, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_264kv"]
+atlas = ExtResource("1_prkxg")
+region = Rect2(952, 62, 136, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4esdt"]
+atlas = ExtResource("1_prkxg")
+region = Rect2(0, 124, 136, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_25dej"]
+atlas = ExtResource("1_prkxg")
+region = Rect2(136, 124, 136, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lsc8e"]
+atlas = ExtResource("1_prkxg")
+region = Rect2(272, 124, 136, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mfbv0"]
+atlas = ExtResource("1_prkxg")
+region = Rect2(408, 124, 136, 62)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_htemk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ro6c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g8jux")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ctmkh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3m85")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e8wpn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b7osb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uv5ik")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pjx6s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ukb3d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d7pm3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ac50")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_72wu4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cbs2m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_47bag")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bnooo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_264kv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4esdt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_25dej")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lsc8e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mfbv0")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 14.49
+}]
+
+[node name="WaterJet" type="AnimatedSprite2D" unique_id=1545685855]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_htemk")
+frame = 19
+frame_progress = 1.0
+offset = Vector2(20, 0)
+flip_h = true

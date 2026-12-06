@@ -1,12 +1,13 @@
-[gd_resource type="Resource" script_class="Mission" format=3]
+[gd_resource type="Resource" script_class="Mission" format=3 uid="uid://cmh4ffabca4h8"]
 
-[ext_resource type="Script" path="res://scripts/data/mission.gd" id="1_m"]
-[ext_resource type="Script" path="res://scripts/data/enemy_wave.gd" id="2_wave"]
-[ext_resource type="Script" path="res://scripts/data/enemy_type.gd" id="3_et"]
-[ext_resource type="Resource" path="res://data/enemies/aggressive_altered.tres" id="e_aggressive_altered"]
-[ext_resource type="Resource" path="res://data/enemies/loud_altered.tres" id="e_loud_altered"]
-[ext_resource type="Resource" path="res://data/enemies/sloppy_altered.tres" id="e_sloppy_altered"]
-[ext_resource type="Resource" path="res://data/enemies/tough_altered.tres" id="e_tough_altered"]
+[ext_resource type="Texture2D" uid="uid://bn6636yjrcsid" path="res://assets/backgrounds/battle/normal.png" id="1_gjcr8"]
+[ext_resource type="Script" uid="uid://cd30y8g6s1d4k" path="res://scripts/data/mission.gd" id="1_m"]
+[ext_resource type="Script" uid="uid://bcxtmw0u46nsa" path="res://scripts/data/enemy_wave.gd" id="2_wave"]
+[ext_resource type="Script" uid="uid://cmesy5kbcm4bm" path="res://scripts/data/enemy_type.gd" id="3_et"]
+[ext_resource type="Resource" uid="uid://dfm08fy666pyo" path="res://data/enemies/aggressive_altered.tres" id="e_aggressive_altered"]
+[ext_resource type="Resource" uid="uid://b7q61wllf2j8j" path="res://data/enemies/loud_altered.tres" id="e_loud_altered"]
+[ext_resource type="Resource" uid="uid://bn13i36d5aq6f" path="res://data/enemies/sloppy_altered.tres" id="e_sloppy_altered"]
+[ext_resource type="Resource" uid="uid://bh6w5blwne5c5" path="res://data/enemies/tough_altered.tres" id="e_tough_altered"]
 
 [sub_resource type="Resource" id="Wave_0"]
 script = ExtResource("2_wave")
@@ -24,9 +25,9 @@ enemies = Array[ExtResource("3_et")]([ExtResource("e_aggressive_altered"), ExtRe
 script = ExtResource("1_m")
 id = &"kota_pelajar"
 title = "Kota Pelajar"
-difficulty = "Standard"
 summary = "Daerah Istimewa punya masalah"
 chapter_label = "Misi 10"
 location = "LOWANU, DI YOGYAKARTA"
 fragment_reward = 250
+battle_background = ExtResource("1_gjcr8")
 waves = Array[ExtResource("2_wave")]([SubResource("Wave_0"), SubResource("Wave_1"), SubResource("Wave_2")])

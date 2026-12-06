@@ -59,7 +59,7 @@ var proc_roll_override: float = -1.0
 var crit_chance: float = CRIT_CHANCE
 
 ## Visual pacing. The battle stage sets these while it handles action_targeted, and each one is
-## reset to 0 the moment it is used. Only PLAYER actions wait - enemy turns never do. With no
+## reset to 0 the moment it is used. Player and enemy actions both wait for them. With no
 ## stage watching, both stay 0 and nothing changes (so the tests are not affected).
 ##   visual_lead_in        - seconds to wait BEFORE the action lands (a fighter jumping next to its target)
 ##   visual_follow_through - seconds to wait AFTER it landed, before the turn goes on (the swing finishing)
@@ -233,7 +233,9 @@ func _process_enemy_turn(unit: BattleUnit) -> void:
 		var action_data := _choose_enemy_action(unit)
 		if action_data.is_empty():
 			break
-		await _execute_action(unit, action_data)   # waits if the stage asked for a moment (visual_lead_in)
+		await _execute_action(unit, action_data)   # an enemy that jumps to its target makes this wait
+		if _stopped:
+			return
 	_finish_turn(unit)
 
 ## Enemy action selection.

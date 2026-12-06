@@ -1,0 +1,80 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dn1pmubr77y6w"]
+
+[ext_resource type="Texture2D" uid="uid://c5rswxfieiedo" path="res://assets/characters/dean/taksaka/spellcast.png" id="1_yqn3r"]
+[ext_resource type="Texture2D" uid="uid://cwyoffyhiek0o" path="res://assets/characters/dean/taksaka/idle.png" id="2_kvygn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nfwva"]
+atlas = ExtResource("1_yqn3r")
+region = Rect2(0, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hyejn"]
+atlas = ExtResource("1_yqn3r")
+region = Rect2(64, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f4pwn"]
+atlas = ExtResource("1_yqn3r")
+region = Rect2(128, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_psrg7"]
+atlas = ExtResource("1_yqn3r")
+region = Rect2(192, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i7kx7"]
+atlas = ExtResource("1_yqn3r")
+region = Rect2(256, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d1acb"]
+atlas = ExtResource("1_yqn3r")
+region = Rect2(320, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pr1ct"]
+atlas = ExtResource("1_yqn3r")
+region = Rect2(384, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cyquy"]
+atlas = ExtResource("2_kvygn")
+region = Rect2(0, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6tqn"]
+atlas = ExtResource("2_kvygn")
+region = Rect2(64, 192, 64, 64)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nfwva")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hyejn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f4pwn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_psrg7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i7kx7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d1acb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pr1ct")
+}],
+"loop": 0,
+"name": &"cast",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cyquy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o6tqn")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 3.0
+}]

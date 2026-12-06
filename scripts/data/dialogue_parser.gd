@@ -11,10 +11,19 @@ static func parse(text: String) -> Array[DialogueLine]:
 	var out: Array[DialogueLine] = []
 	text = text.trim_prefix("\uFEFF") # Notepad's invisible UTF-8 marker
 	var n := 0
+	var bg_changes: Dictionary = {}
 	for raw in text.split("\n"):
 		n += 1
 		var line := raw.strip_edges()
 		if line == "" or line.begins_with("#"):
+			continue
+		if line.begins_with("@bg"):
+			var bg_name := line.substr(3).strip_edges().to_lower().replace(" ", "_")
+			var path := "res://assets/backgrounds/%s.png" % bg_name
+			if ResourceLoader.exists(path):
+				bg_changes[out.size()] = load(path)
+			else:
+				push_warning("Dialogue line %d: background tidak ditemukan: %s" % [n, path])
 			continue
 		if line.begins_with(">"):
 			for piece in _split_long(line.substr(1).strip_edges()):
@@ -48,6 +57,11 @@ static func parse(text: String) -> Array[DialogueLine]:
 			var dialogue_line: DialogueLine = DialogueLine.make(head, piece, side, info["color"])
 			dialogue_line.portrait = portrait
 			out.append(dialogue_line)
+	var current: Texture2D = null
+	for i in out.size():
+		if bg_changes.has(i):
+			current = bg_changes[i] as Texture2D
+		out[i].background = current
 	return out
 
 # Greedy split after ". " / "! " / "? " / "... " boundaries, never mid-sentence.

@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://cdk7r6tru60qy"]
+
+[ext_resource type="Texture2D" uid="uid://dnxlb0uw4ufqg" path="res://assets/vfx/alterations/dean/magic_circle.png" id="1_3xtm0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ivrj"]
+atlas = ExtResource("1_3xtm0")
+region = Rect2(0, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ly8cx"]
+atlas = ExtResource("1_3xtm0")
+region = Rect2(96, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_02i0r"]
+atlas = ExtResource("1_3xtm0")
+region = Rect2(192, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cmmjp"]
+atlas = ExtResource("1_3xtm0")
+region = Rect2(288, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dp6gd"]
+atlas = ExtResource("1_3xtm0")
+region = Rect2(384, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ehdk"]
+atlas = ExtResource("1_3xtm0")
+region = Rect2(480, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sbnh2"]
+atlas = ExtResource("1_3xtm0")
+region = Rect2(576, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j7om4"]
+atlas = ExtResource("1_3xtm0")
+region = Rect2(672, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fgx84"]
+atlas = ExtResource("1_3xtm0")
+region = Rect2(0, 64, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vl8v2"]
+atlas = ExtResource("1_3xtm0")
+region = Rect2(96, 64, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_75f2c"]
+atlas = ExtResource("1_3xtm0")
+region = Rect2(192, 64, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3a03g"]
+atlas = ExtResource("1_3xtm0")
+region = Rect2(288, 64, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6rwei"]
+atlas = ExtResource("1_3xtm0")
+region = Rect2(384, 64, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0rj3t"]
+atlas = ExtResource("1_3xtm0")
+region = Rect2(480, 64, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjhwo"]
+atlas = ExtResource("1_3xtm0")
+region = Rect2(576, 64, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_od4cq"]
+atlas = ExtResource("1_3xtm0")
+region = Rect2(672, 64, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a3umf"]
+atlas = ExtResource("1_3xtm0")
+region = Rect2(0, 128, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s84r8"]
+atlas = ExtResource("1_3xtm0")
+region = Rect2(96, 128, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4r6sv"]
+atlas = ExtResource("1_3xtm0")
+region = Rect2(192, 128, 96, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_htemk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ivrj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ly8cx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_02i0r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cmmjp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dp6gd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ehdk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sbnh2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j7om4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fgx84")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vl8v2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_75f2c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3a03g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6rwei")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0rj3t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fjhwo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_od4cq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a3umf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s84r8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4r6sv")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 12.5
+}]
+
+[node name="MagicCircle" type="AnimatedSprite2D" unique_id=347484605]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_htemk")
+frame = 18
+frame_progress = 1.0
+offset = Vector2(0, 7.5)

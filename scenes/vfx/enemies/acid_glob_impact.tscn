@@ -1,0 +1,165 @@
+[gd_scene format=3 uid="uid://dsnxypf6dfvj8"]
+
+[ext_resource type="Texture2D" uid="uid://d3n0e7u5fr0al" path="res://assets/vfx/enemies/acid_glob_impact.png" id="1_wfa60"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d5xsc"]
+atlas = ExtResource("1_wfa60")
+region = Rect2(0, 0, 80, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_im7sn"]
+atlas = ExtResource("1_wfa60")
+region = Rect2(80, 0, 80, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wsk7m"]
+atlas = ExtResource("1_wfa60")
+region = Rect2(160, 0, 80, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ffjyl"]
+atlas = ExtResource("1_wfa60")
+region = Rect2(240, 0, 80, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b0fj4"]
+atlas = ExtResource("1_wfa60")
+region = Rect2(320, 0, 80, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_38ob6"]
+atlas = ExtResource("1_wfa60")
+region = Rect2(400, 0, 80, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b20e7"]
+atlas = ExtResource("1_wfa60")
+region = Rect2(480, 0, 80, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dfv81"]
+atlas = ExtResource("1_wfa60")
+region = Rect2(560, 0, 80, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f7yg2"]
+atlas = ExtResource("1_wfa60")
+region = Rect2(0, 60, 80, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_78hb5"]
+atlas = ExtResource("1_wfa60")
+region = Rect2(80, 60, 80, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xwuch"]
+atlas = ExtResource("1_wfa60")
+region = Rect2(160, 60, 80, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tao7p"]
+atlas = ExtResource("1_wfa60")
+region = Rect2(240, 60, 80, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_efqfu"]
+atlas = ExtResource("1_wfa60")
+region = Rect2(320, 60, 80, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ce07f"]
+atlas = ExtResource("1_wfa60")
+region = Rect2(400, 60, 80, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1vo4a"]
+atlas = ExtResource("1_wfa60")
+region = Rect2(480, 60, 80, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rv1n2"]
+atlas = ExtResource("1_wfa60")
+region = Rect2(560, 60, 80, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qxft3"]
+atlas = ExtResource("1_wfa60")
+region = Rect2(0, 120, 80, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rsson"]
+atlas = ExtResource("1_wfa60")
+region = Rect2(80, 120, 80, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d3i7a"]
+atlas = ExtResource("1_wfa60")
+region = Rect2(160, 120, 80, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fwnxx"]
+atlas = ExtResource("1_wfa60")
+region = Rect2(240, 120, 80, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_swqkt"]
+atlas = ExtResource("1_wfa60")
+region = Rect2(320, 120, 80, 60)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_htemk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d5xsc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_im7sn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wsk7m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ffjyl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b0fj4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_38ob6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b20e7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dfv81")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f7yg2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_78hb5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xwuch")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tao7p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_efqfu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ce07f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1vo4a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rv1n2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qxft3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rsson")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d3i7a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fwnxx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_swqkt")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 14.29
+}]
+
+[node name="AcidGlobImpact" type="AnimatedSprite2D" unique_id=762210171]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_htemk")
+frame = 20
+frame_progress = 1.0

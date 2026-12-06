@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://cew06o5stp20f"]
+
+[ext_resource type="Texture2D" uid="uid://cqvkqs5yuax0i" path="res://assets/vfx/enemies/incinerate.png" id="1_k118n"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vgvut"]
+atlas = ExtResource("1_k118n")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s2fio"]
+atlas = ExtResource("1_k118n")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f3ajt"]
+atlas = ExtResource("1_k118n")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nu8x7"]
+atlas = ExtResource("1_k118n")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4iylp"]
+atlas = ExtResource("1_k118n")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mrpn8"]
+atlas = ExtResource("1_k118n")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e1pyw"]
+atlas = ExtResource("1_k118n")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ewf38"]
+atlas = ExtResource("1_k118n")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hr2nx"]
+atlas = ExtResource("1_k118n")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qlq27"]
+atlas = ExtResource("1_k118n")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4upc6"]
+atlas = ExtResource("1_k118n")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_btmud"]
+atlas = ExtResource("1_k118n")
+region = Rect2(192, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fxw2x"]
+atlas = ExtResource("1_k118n")
+region = Rect2(256, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s6ji2"]
+atlas = ExtResource("1_k118n")
+region = Rect2(320, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ddp5u"]
+atlas = ExtResource("1_k118n")
+region = Rect2(384, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ab7v"]
+atlas = ExtResource("1_k118n")
+region = Rect2(448, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2nnkh"]
+atlas = ExtResource("1_k118n")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ujrc"]
+atlas = ExtResource("1_k118n")
+region = Rect2(64, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xtt0g"]
+atlas = ExtResource("1_k118n")
+region = Rect2(128, 128, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_htemk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vgvut")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s2fio")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f3ajt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nu8x7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4iylp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mrpn8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e1pyw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ewf38")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hr2nx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qlq27")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4upc6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_btmud")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fxw2x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s6ji2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ddp5u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ab7v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2nnkh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ujrc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xtt0g")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 14.49
+}]
+
+[node name="Incinerate" type="AnimatedSprite2D" unique_id=1027306682]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_htemk")
+frame = 18
+frame_progress = 1.0
+offset = Vector2(10, 0)

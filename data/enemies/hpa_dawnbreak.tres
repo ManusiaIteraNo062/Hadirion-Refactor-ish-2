@@ -1,50 +1,58 @@
-[gd_resource type="Resource" script_class="EnemyType" format=3]
+[gd_resource type="Resource" script_class="EnemyType" format=3 uid="uid://beldexkxv26np"]
 
-[ext_resource type="Script" path="res://scripts/data/move.gd" id="1_move"]
-[ext_resource type="Script" path="res://scripts/data/enemy_type.gd" id="2_et"]
-[ext_resource type="Script" path="res://scripts/data/status_application.gd" id="3_sa"]
+[ext_resource type="Texture2D" uid="uid://d256ywyklgxs8" path="res://assets/enemies/hpa_dawnbreak/attack.png" id="1_a8l8l"]
+[ext_resource type="Script" uid="uid://4xgi717k5nhv" path="res://scripts/data/move.gd" id="1_move"]
+[ext_resource type="Script" uid="uid://cmesy5kbcm4bm" path="res://scripts/data/enemy_type.gd" id="2_et"]
+[ext_resource type="Texture2D" uid="uid://uta7bx3vldnr" path="res://assets/enemies/hpa_dawnbreak/idle.png" id="2_ow6k1"]
+[ext_resource type="PackedScene" uid="uid://67g7eb0234lh" path="res://scenes/vfx/enemies/fire_cast.tscn" id="2_w4wur"]
+[ext_resource type="PackedScene" uid="uid://ryw4vwua41lf" path="res://scenes/vfx/enemies/meteor_strike.tscn" id="2_xcir0"]
+[ext_resource type="Script" uid="uid://cq4hf5fa0gfoj" path="res://scripts/data/status_application.gd" id="3_sa"]
+[ext_resource type="PackedScene" uid="uid://dvcdt0irshgg1" path="res://scenes/vfx/enemies/fire_breath.tscn" id="7_xcir0"]
+[ext_resource type="PackedScene" uid="uid://c70smmqw2slhg" path="res://scenes/vfx/enemies/punch_hit_fire.tscn" id="8_tdsrs"]
+[ext_resource type="PackedScene" uid="uid://dmtfsic32jrpl" path="res://scenes/vfx/enemies/phoenix_burst.tscn" id="9_bp2gi"]
+[ext_resource type="PackedScene" uid="uid://cew06o5stp20f" path="res://scenes/vfx/enemies/incinerate.tscn" id="9_efcet"]
 
 [sub_resource type="Resource" id="SA_0"]
 script = ExtResource("3_sa")
 kind = 0
-stacks = 1
 
 [sub_resource type="Resource" id="Move_0"]
 script = ExtResource("1_move")
 move_name = "Flicker"
-description = "Menjentikkan bara api ke satu target"
 power = 0
+description = "Menjentikkan bara api ke satu target"
 scaling_mult = 0.0
 deals_damage = false
 inflicts = Array[ExtResource("3_sa")]([SubResource("SA_0")])
+vfx_hit = ExtResource("2_w4wur")
 
 [sub_resource type="Resource" id="SA_1"]
 script = ExtResource("3_sa")
 kind = 0
-stacks = 1
 
 [sub_resource type="Resource" id="Move_1"]
 script = ExtResource("1_move")
 move_name = "Beam"
-description = "Menembakkan sinar panas ke satu target"
 power = 6
+description = "Menembakkan sinar panas ke satu target"
 scaling_mult = 0.0
 inflicts = Array[ExtResource("3_sa")]([SubResource("SA_1")])
+vfx_hit = ExtResource("7_xcir0")
 
 [sub_resource type="Resource" id="SA_2"]
 script = ExtResource("3_sa")
 kind = 0
-stacks = 1
 
 [sub_resource type="Resource" id="Move_2"]
 script = ExtResource("1_move")
 move_name = "Firefist"
-description = "Dua pukulan api ke satu target"
 power = 6
+description = "Dua pukulan api ke satu target"
 scaling_mult = 0.0
 hits = 2
-cooldown = 2
 inflicts = Array[ExtResource("3_sa")]([SubResource("SA_2")])
+cooldown = 2
+vfx_hit = ExtResource("8_tdsrs")
 
 [sub_resource type="Resource" id="SA_3"]
 script = ExtResource("3_sa")
@@ -53,12 +61,14 @@ kind = 7
 [sub_resource type="Resource" id="Move_3"]
 script = ExtResource("1_move")
 move_name = "Exhume"
-description = "Meledak ke seluruh party, lalu sayap api melindunginya"
-power = 18
-scaling_mult = 0.0
 target_type = 1
-cooldown = 2
+power = 18
+description = "Meledak ke seluruh party, lalu sayap api melindunginya"
+scaling_mult = 0.0
 grants_self = Array[ExtResource("3_sa")]([SubResource("SA_3")])
+cooldown = 2
+vfx_cast = ExtResource("9_bp2gi")
+vfx_hit = ExtResource("9_efcet")
 
 [resource]
 script = ExtResource("2_et")
@@ -68,3 +78,8 @@ moves = Array[ExtResource("1_move")]([SubResource("Move_0"), SubResource("Move_1
 ai = 2
 actions_per_turn = 2
 is_boss = true
+idle_texture = ExtResource("2_ow6k1")
+attack_texture = ExtResource("1_a8l8l")
+attack_vfx = ExtResource("2_xcir0")
+art_size = 2.5
+jumps_to_target = false

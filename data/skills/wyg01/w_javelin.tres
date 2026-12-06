@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="Skill" format=3]
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://tah6yogyteqo"]
 
-[ext_resource type="Script" path="res://scripts/data/move.gd" id="1_gvoll"]
-[ext_resource type="Script" path="res://scripts/data/status_application.gd" id="2_x4x68"]
-[ext_resource type="Script" path="res://scripts/data/skill.gd" id="3_btxw8"]
+[ext_resource type="Script" uid="uid://4xgi717k5nhv" path="res://scripts/data/move.gd" id="1_gvoll"]
+[ext_resource type="Script" uid="uid://cq4hf5fa0gfoj" path="res://scripts/data/status_application.gd" id="2_x4x68"]
+[ext_resource type="Script" uid="uid://bbtkgrdsj2rct" path="res://scripts/data/skill.gd" id="3_btxw8"]
+[ext_resource type="PackedScene" uid="uid://1122wshd7xt4" path="res://scenes/vfx/alterations/wyg01/arrow_impact.tscn" id="4_x4x68"]
 
 [sub_resource type="Resource" id="Resource_pgupg"]
 script = ExtResource("1_gvoll")
@@ -27,3 +28,4 @@ summary = "Melontarkan lembing berujung Fragment; musuh yang sudah lemah akan te
 formula = "Damage = 15 + (Capability / 3). Stun jika HP target < 50%."
 moves = Array[ExtResource("1_gvoll")]([SubResource("Resource_pgupg")])
 sort_order = 18
+vfx_hit = ExtResource("4_x4x68")
