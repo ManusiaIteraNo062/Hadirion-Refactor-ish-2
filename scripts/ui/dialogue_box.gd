@@ -27,6 +27,8 @@ var _italic_font: FontVariation
 var _text_label: RichTextLabel
 var _portrait_left: PanelContainer
 var _portrait_right: PanelContainer
+var _background: TextureRect
+var _default_background: Texture2D
 
 func _init() -> void:
 	_layout = LAYOUT_SCENE.instantiate()
@@ -43,6 +45,7 @@ func _ready() -> void:
 	_name_label = _layout.get_node("%NameLabel")
 	_portrait_left = _layout.get_node("%PortraitLeft")
 	_portrait_right = _layout.get_node("%PortraitRight")
+	_background = _layout.get_node("%Background")
 	var skip: Button = _layout.get_node("%SkipButton")
 	skip.pressed.connect(_close)
 
@@ -68,9 +71,10 @@ func _apply_portrait(box: PanelContainer, line: DialogueLine) -> void:
 	initial.visible = line.portrait == null
 
 # Awaitable. Returns once the player has finished (or skipped) the lines.
-func play(lines: Array) -> void:
+func play(lines: Array, background: Texture2D = null) -> void:
 	if lines.is_empty():
 		return
+	_default_background = background
 	_lines = lines
 	_index = 0
 	_active = true
@@ -81,6 +85,9 @@ func play(lines: Array) -> void:
 
 func _show_line() -> void:
 	var line: DialogueLine = _lines[_index]
+	var bg: Texture2D = line.background if line.background != null else _default_background
+	_background.texture = bg
+	_background.visible = bg != null
 	var has_speaker: bool = line.speaker != ""
 	var on_left: bool = line.side == DialogueLine.Side.LEFT
 

@@ -172,7 +172,7 @@ func _on_mission_selected(mission: Mission) -> void:
 
 	# 2) Pre-battle cutscene (fade-in runs while the dialogue starts).
 	_fader.fade_in(0.5)
-	await _dialogue.play(mission.intro_lines)
+	await _dialogue.play(mission.intro_lines, mission.story_background)
 
 	# 3) Battle (builds under black, reveals, ends with a fade to black).
 	await _fader.fade_out(0.4)
@@ -183,7 +183,7 @@ func _on_mission_selected(mission: Mission) -> void:
 	# 4) Post-battle cutscene, then rewards on a win.
 	_fader.fade_in(0.5)
 	if won:
-		await _dialogue.play(mission.victory_lines)
+		await _dialogue.play(mission.victory_lines, mission.story_background)
 		await _give_rewards(mission)
 	else:
 		await _dialogue.play(mission.defeat_lines)
