@@ -29,6 +29,10 @@ const GUARD_POSE_SECONDS := 0.7
 const PLAYER_COLOR := Color.WHITE
 const ENEMY_COLOR := Color(0.85, 0.2, 0.2) # red, matches the reference art
 const DEFEATED_TINT := Color(0.3, 0.3, 0.3, 0.5)
+const BACKGROUND_DIM := 0.25
+const PLATFORM_TOP := Color(0.27, 0.31, 0.40, 0.85)
+const PLATFORM_FRONT := Color(0.10, 0.12, 0.17, 0.95)
+const PLATFORM_LINE := Color(0.80, 0.90, 1.0, 0.75)
 
 ## Must match the space BattleUI uses at the bottom/top (see BattleUI).
 const TOP_RESERVED := 150.0     # TURN/WAVE panels + enemy list live above this
@@ -43,10 +47,22 @@ var _active_unit: BattleUnit
 var _acting: BattleUnit         # who attacked just now (hits that land in the same moment show its effect)
 var _announced_kind: String = ""   # "attack" or "alter": what a party member just announced (for action_targeted)
 var _holding_attacker: bool = false   # a jump is on its way: keep remembering who attacks until the hit lands
+var background: Texture2D
+var _bg_rect: TextureRect
+var _plat_top: PackedVector2Array = PackedVector2Array()
+var _plat_depth: float = 0.0
 
 func _ready() -> void:
 	position = Vector2.ZERO # layout is in screen space now; ignore any old offset
 	z_index = -1            # UI panels draw on top of the field
+	if background != null:
+		_bg_rect = TextureRect.new()
+		_bg_rect.texture = background
+		_bg_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_bg_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		_bg_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_bg_rect.z_index = -1
+		add_child(_bg_rect)
 	if not battle_manager:
 		push_warning("BattleStage: battle_manager not set, no figures spawned.")
 		return
@@ -74,8 +90,10 @@ func _on_player_turn_started(unit: BattleUnit, _actions) -> void:
 func _on_enemy_turn_started(_unit) -> void:
 	_set_active(null)
 
-func _on_battle_ended(_won) -> void:
+func _on_battle_ended(won: bool) -> void:
 	_set_active(null)
+	if not won and not battle_manager.training:
+		Audio.play("defeat")   # jingle kalah
 
 func _spawn_team(team: Array, party: bool) -> void:
 	for i in range(team.size()):
@@ -110,6 +128,17 @@ func _apply_layout() -> void:
 	var mid: float = (row1 + row2) * 0.5
 	var party_x: Array = [size.x * 0.20, size.x * 0.35]
 	var enemy_x: Array = [size.x * 0.62, size.x * 0.77]
+	if _bg_rect != null:
+		_bg_rect.size = size
+	var k: float = fs / 0.65
+	var feet_y: float = 50.0 * fs
+	var far_y: float = row1 + feet_y - 24.0 * k
+	var near_y: float = row2 + feet_y + 50.0 * k
+	_plat_top = PackedVector2Array([
+		Vector2(size.x * 0.07, far_y), Vector2(size.x * 0.93, far_y),
+		Vector2(size.x * 1.03, near_y), Vector2(size.x * -0.03, near_y)])
+	_plat_depth = 8.0 * k
+	queue_redraw()
 
 	for unit in _figures:
 		var fig: UnitVisual = _figures[unit]
@@ -151,6 +180,16 @@ func _apply_layout() -> void:
 		_place_marker(unit)
 
 ## Position in a 2x2 grid: row 0 is the top row, row 1 the bottom row (shifted a little right).
+func _draw() -> void:
+	if _bg_rect != null:
+		draw_rect(Rect2(Vector2.ZERO, get_viewport_rect().size), Color(0, 0, 0, BACKGROUND_DIM))
+	if _plat_top.size() < 4:
+		return
+	var down := Vector2(0.0, _plat_depth)
+	draw_colored_polygon(PackedVector2Array([_plat_top[3], _plat_top[2], _plat_top[2] + down, _plat_top[3] + down]), PLATFORM_FRONT)
+	draw_colored_polygon(_plat_top, PLATFORM_TOP)
+	draw_polyline(PackedVector2Array([_plat_top[0], _plat_top[1], _plat_top[2], _plat_top[3], _plat_top[0]]), PLATFORM_LINE, 2.0)
+
 func _grid_position(x: float, row: int, row1: float, row2: float, screen_width: float) -> Vector2:
 	if row == 0:
 		return Vector2(x, row1)
@@ -198,6 +237,7 @@ func _on_action_announced(user: BattleUnit, action_name: String) -> void:
 			fig.show_pose("attack", ATTACK_POSE_SECONDS)
 			_acting = user
 			_announced_kind = "attack"
+			Audio.play_attack(user.stats.character_name)
 	elif _has_move_named(user.alteration_moves, action_name):
 		# A character with a alteration may have its own "summon" pose; otherwise the usual "alter".
 		var pose: String = "alter"
@@ -205,6 +245,7 @@ func _on_action_announced(user: BattleUnit, action_name: String) -> void:
 			pose = "summon"
 		fig.show_pose(pose, ALTER_POSE_SECONDS)
 		fig.flicker()
+		Audio.play("alter_cast")
 		fig.play_alteration()   # the alteration appears in front of the character (nothing without one)
 		# This skill's own cast effect, or else the character's general Alter Vfx.
 		# With a alteration it plays on the alteration, because the alteration is the one casting.
@@ -221,6 +262,7 @@ func _on_action_announced(user: BattleUnit, action_name: String) -> void:
 		fig.show_pose("attack", ATTACK_POSE_SECONDS)
 		_acting = user
 		_announced_kind = "attack"
+		Audio.play_attack(user.stats.character_name)
 	elif action_name == "Guard":
 		fig.show_pose("guard", GUARD_POSE_SECONDS)
 	# The damage from this action lands in the same moment; after that, forget who acted.
@@ -305,6 +347,9 @@ func _release_attacker() -> void:
 func _on_action_landed(user: BattleUnit, targets: Array, source: Resource) -> void:
 	if not _figures.has(user):
 		return
+	var landed_move: Move = source as Move
+	if landed_move != null:
+		_play_status_sounds(landed_move)
 	if not _is_party(user):
 		# An enemy move can have its own "Vfx Hit" on every target. Handy for a spray that hurts nobody:
 		# no HP changes, so the enemy's Attack Vfx would never play. Moves that hurt use the Attack Vfx.
@@ -314,6 +359,7 @@ func _on_action_landed(user: BattleUnit, targets: Array, source: Resource) -> vo
 		return
 	if source == null:   # Guard
 		var user_fig: UnitVisual = _figures[user]
+		Audio.play("guard")
 		VfxPlayer.play(user_fig.guard_vfx, self, user_fig.vfx_position())
 		return
 	var move: Move = source as Move
@@ -339,6 +385,27 @@ func _move_named(moves: Array, action_name: String) -> Move:
 		if move.move_name == action_name:
 			return move
 	return null
+
+## Suara status untuk sebuah move: Gloop, debuff, dan/atau buff.
+func _play_status_sounds(move: Move) -> void:
+	var gloop := false
+	var debuff: bool = move.stun_turns > 0   # Stun juga debuff
+	var buff := false
+	for application in move.inflicts + move.grants_self:
+		if application == null:
+			continue
+		if StatusDefs.get_def(application.kind).is_buff:
+			buff = true
+		elif application.kind == StatusDefs.Kind.GLOOP:
+			gloop = true
+		else:
+			debuff = true
+	if gloop:
+		Audio.play("gloop", 0.05)
+	elif debuff:
+		Audio.play("debuff", 0.05)
+	if buff:
+		Audio.play("buff")
 
 ## True for party members, false for enemies. (BattleUnit.is_player_controlled is
 ## never set to false for enemies, so it can't be used for this.)

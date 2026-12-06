@@ -2,76 +2,76 @@
   "version": 2,
   "bodyType": "male",
   "selections": {
-    "expression": {
-      "itemId": "face_neutral",
-      "subId": null,
-      "variant": "",
-      "recolor": "all.lpcr.ice",
-      "name": "Neutral (lpcr ice)"
-    },
-    "hat": {
-      "itemId": "hat_hood_cloth",
-      "subId": null,
-      "variant": "",
-      "recolor": "white",
-      "name": "Hood (white)"
-    },
-    "cape_trim": {
-      "itemId": "cape_trim",
-      "subId": null,
-      "variant": "",
-      "recolor": "yellow",
-      "name": "Cape Trim (yellow)"
-    },
-    "cape": {
-      "itemId": "cape_tattered",
-      "subId": null,
-      "variant": "",
-      "recolor": "white",
-      "name": "Tattered (white)"
-    },
-    "jacket": {
-      "itemId": "torso_jacket_collared",
-      "subId": null,
-      "variant": "white",
-      "recolor": "",
-      "name": "Collared coat (white)"
-    },
-    "bracers": {
-      "itemId": "arms_bracers",
-      "subId": null,
-      "variant": "",
-      "recolor": "gold",
-      "name": "Bracers (gold)"
-    },
-    "shoulders": {
-      "itemId": "shoulders_mantal",
-      "subId": null,
-      "variant": "",
-      "recolor": "white",
-      "name": "Mantal (white)"
-    },
-    "charm": {
-      "itemId": "neck_gem_princess",
-      "subId": null,
-      "variant": "yellow",
-      "recolor": "",
-      "name": "Princess cut Gem (yellow)"
-    },
-    "accessory": {
-      "itemId": "hat_accessory_crest_centurion",
-      "subId": null,
-      "variant": "",
-      "recolor": "gold",
-      "name": "Centurion Crest (gold)"
-    },
-    "legs": {
-      "itemId": "legs_skirts_plain",
-      "subId": null,
-      "variant": "",
-      "recolor": "white",
-      "name": "Plain skirt (white)"
-    }
+	"expression": {
+	  "itemId": "face_neutral",
+	  "subId": null,
+	  "variant": "",
+	  "recolor": "all.lpcr.ice",
+	  "name": "Neutral (lpcr ice)"
+	},
+	"hat": {
+	  "itemId": "hat_hood_cloth",
+	  "subId": null,
+	  "variant": "",
+	  "recolor": "white",
+	  "name": "Hood (white)"
+	},
+	"cape_trim": {
+	  "itemId": "cape_trim",
+	  "subId": null,
+	  "variant": "",
+	  "recolor": "yellow",
+	  "name": "Cape Trim (yellow)"
+	},
+	"cape": {
+	  "itemId": "cape_tattered",
+	  "subId": null,
+	  "variant": "",
+	  "recolor": "white",
+	  "name": "Tattered (white)"
+	},
+	"jacket": {
+	  "itemId": "torso_jacket_collared",
+	  "subId": null,
+	  "variant": "white",
+	  "recolor": "",
+	  "name": "Collared coat (white)"
+	},
+	"bracers": {
+	  "itemId": "arms_bracers",
+	  "subId": null,
+	  "variant": "",
+	  "recolor": "gold",
+	  "name": "Bracers (gold)"
+	},
+	"shoulders": {
+	  "itemId": "shoulders_mantal",
+	  "subId": null,
+	  "variant": "",
+	  "recolor": "white",
+	  "name": "Mantal (white)"
+	},
+	"charm": {
+	  "itemId": "neck_gem_princess",
+	  "subId": null,
+	  "variant": "yellow",
+	  "recolor": "",
+	  "name": "Princess cut Gem (yellow)"
+	},
+	"accessory": {
+	  "itemId": "hat_accessory_crest_centurion",
+	  "subId": null,
+	  "variant": "",
+	  "recolor": "gold",
+	  "name": "Centurion Crest (gold)"
+	},
+	"legs": {
+	  "itemId": "legs_skirts_plain",
+	  "subId": null,
+	  "variant": "",
+	  "recolor": "white",
+	  "name": "Plain skirt (white)"
+	}
   },
   "selectedAnimation": "spellcast",
   "showTransparencyGrid": true,
@@ -79,533 +79,533 @@
   "matchBodyColorEnabled": true,
   "compactDisplay": false,
   "enabledLicenses": {
-    "CC0": true,
-    "CC-BY-SA": true,
-    "CC-BY": true,
-    "OGA-BY": true,
-    "GPL": true
+	"CC0": true,
+	"CC-BY-SA": true,
+	"CC-BY": true,
+	"OGA-BY": true,
+	"GPL": true
   },
   "enabledAnimations": {
-    "spellcast": false,
-    "thrust": false,
-    "walk": false,
-    "slash": false,
-    "shoot": false,
-    "hurt": false,
-    "climb": false,
-    "idle": false,
-    "jump": false,
-    "sit": false,
-    "emote": false,
-    "run": false,
-    "watering": false,
-    "combat": false,
-    "1h_slash": false,
-    "1h_backslash": false,
-    "1h_halfslash": false
+	"spellcast": false,
+	"thrust": false,
+	"walk": false,
+	"slash": false,
+	"shoot": false,
+	"hurt": false,
+	"climb": false,
+	"idle": false,
+	"jump": false,
+	"sit": false,
+	"emote": false,
+	"run": false,
+	"watering": false,
+	"combat": false,
+	"1h_slash": false,
+	"1h_backslash": false,
+	"1h_halfslash": false
   },
   "url": "https://liberatedpixelcup.github.io/Universal-LPC-Spritesheet-Character-Generator/#sex=male&expression=Neutral_all.lpcr.ice&hat=Hood_white&cape_trim=Cape_Trim_yellow&cape=Tattered_white&jacket=Collared_coat_white&bracers=Bracers_gold&shoulders=Mantal_white&charm=Princess_cut_Gem_yellow&accessory=Centurion_Crest_gold&legs=Plain_skirt_white",
   "layers": [
-    {
-      "itemId": "cape_tattered",
-      "name": "Tattered (white)",
-      "variant": "",
-      "recolors": {
-        "cape": "white"
-      },
-      "zPos": 5,
-      "layerNum": 2,
-      "yPos": 0,
-      "needsRecolor": false,
-      "source": {
-        "kind": "catalog",
-        "spritePath": "cape/tattered/bg/spellcast.png"
-      },
-      "supportedAnimations": [
-        "spellcast",
-        "thrust",
-        "walk",
-        "slash",
-        "shoot",
-        "hurt",
-        "climb",
+	{
+	  "itemId": "cape_tattered",
+	  "name": "Tattered (white)",
+	  "variant": "",
+	  "recolors": {
+		"cape": "white"
+	  },
+	  "zPos": 5,
+	  "layerNum": 2,
+	  "yPos": 0,
+	  "needsRecolor": false,
+	  "source": {
+		"kind": "catalog",
+		"spritePath": "cape/tattered/bg/spellcast.png"
+	  },
+	  "supportedAnimations": [
+		"spellcast",
+		"thrust",
+		"walk",
+		"slash",
+		"shoot",
+		"hurt",
+		"climb",
         "idle"
-      ]
-    },
-    {
-      "itemId": "legs_skirts_plain",
-      "name": "Plain skirt (white)",
-      "variant": "",
-      "recolors": {
-        "legs": "white"
-      },
-      "zPos": 20,
-      "layerNum": 1,
-      "yPos": 0,
-      "needsRecolor": false,
-      "source": {
-        "kind": "catalog",
-        "spritePath": "legs/skirts/plain/male/spellcast.png"
-      },
-      "supportedAnimations": [
-        "spellcast",
-        "thrust",
-        "walk",
-        "slash",
-        "shoot",
-        "hurt",
-        "climb",
-        "idle",
-        "sit",
+	  ]
+	},
+	{
+	  "itemId": "legs_skirts_plain",
+	  "name": "Plain skirt (white)",
+	  "variant": "",
+	  "recolors": {
+		"legs": "white"
+	  },
+	  "zPos": 20,
+	  "layerNum": 1,
+	  "yPos": 0,
+	  "needsRecolor": false,
+	  "source": {
+		"kind": "catalog",
+		"spritePath": "legs/skirts/plain/male/spellcast.png"
+	  },
+	  "supportedAnimations": [
+		"spellcast",
+		"thrust",
+		"walk",
+		"slash",
+		"shoot",
+		"hurt",
+		"climb",
+		"idle",
+		"sit",
         "emote"
-      ]
-    },
-    {
-      "itemId": "torso_jacket_collared",
-      "name": "Collared coat (white)",
-      "variant": "white",
-      "recolors": null,
-      "zPos": 55,
-      "layerNum": 1,
-      "yPos": 0,
-      "needsRecolor": false,
-      "source": {
-        "kind": "catalog",
-        "spritePath": "torso/jacket/collared/male/spellcast/white.png"
-      },
-      "supportedAnimations": [
-        "spellcast",
-        "thrust",
-        "walk",
-        "slash",
-        "shoot",
+	  ]
+	},
+	{
+	  "itemId": "torso_jacket_collared",
+	  "name": "Collared coat (white)",
+	  "variant": "white",
+	  "recolors": null,
+	  "zPos": 55,
+	  "layerNum": 1,
+	  "yPos": 0,
+	  "needsRecolor": false,
+	  "source": {
+		"kind": "catalog",
+		"spritePath": "torso/jacket/collared/male/spellcast/white.png"
+	  },
+	  "supportedAnimations": [
+		"spellcast",
+		"thrust",
+		"walk",
+		"slash",
+		"shoot",
         "hurt"
-      ]
-    },
-    {
-      "itemId": "arms_bracers",
-      "name": "Bracers (gold)",
-      "variant": "",
-      "recolors": {
-        "bracers": "gold"
-      },
-      "zPos": 70,
-      "layerNum": 1,
-      "yPos": 0,
-      "needsRecolor": false,
-      "source": {
-        "kind": "catalog",
-        "spritePath": "arms/bracers/male/spellcast.png"
-      },
-      "supportedAnimations": [
-        "spellcast",
-        "thrust",
-        "walk",
-        "slash",
-        "shoot",
-        "hurt",
-        "climb",
-        "idle",
-        "jump",
-        "sit",
-        "emote",
+	  ]
+	},
+	{
+	  "itemId": "arms_bracers",
+	  "name": "Bracers (gold)",
+	  "variant": "",
+	  "recolors": {
+		"bracers": "gold"
+	  },
+	  "zPos": 70,
+	  "layerNum": 1,
+	  "yPos": 0,
+	  "needsRecolor": false,
+	  "source": {
+		"kind": "catalog",
+		"spritePath": "arms/bracers/male/spellcast.png"
+	  },
+	  "supportedAnimations": [
+		"spellcast",
+		"thrust",
+		"walk",
+		"slash",
+		"shoot",
+		"hurt",
+		"climb",
+		"idle",
+		"jump",
+		"sit",
+		"emote",
         "run"
-      ]
-    },
-    {
-      "itemId": "shoulders_mantal",
-      "name": "Mantal (white)",
-      "variant": "",
-      "recolors": {
-        "shoulders": "white"
-      },
-      "zPos": 75,
-      "layerNum": 1,
-      "yPos": 0,
-      "needsRecolor": false,
-      "source": {
-        "kind": "catalog",
-        "spritePath": "shoulders/mantal/male/spellcast.png"
-      },
-      "supportedAnimations": [
-        "spellcast",
-        "thrust",
-        "walk",
-        "slash",
-        "shoot",
-        "hurt",
-        "climb",
-        "idle",
-        "jump",
-        "sit",
-        "emote",
+	  ]
+	},
+	{
+	  "itemId": "shoulders_mantal",
+	  "name": "Mantal (white)",
+	  "variant": "",
+	  "recolors": {
+		"shoulders": "white"
+	  },
+	  "zPos": 75,
+	  "layerNum": 1,
+	  "yPos": 0,
+	  "needsRecolor": false,
+	  "source": {
+		"kind": "catalog",
+		"spritePath": "shoulders/mantal/male/spellcast.png"
+	  },
+	  "supportedAnimations": [
+		"spellcast",
+		"thrust",
+		"walk",
+		"slash",
+		"shoot",
+		"hurt",
+		"climb",
+		"idle",
+		"jump",
+		"sit",
+		"emote",
         "run"
-      ]
-    },
-    {
-      "itemId": "neck_gem_princess",
-      "name": "Princess cut Gem (yellow)",
-      "variant": "yellow",
-      "recolors": null,
-      "zPos": 81,
-      "layerNum": 1,
-      "yPos": 0,
-      "needsRecolor": false,
-      "source": {
-        "kind": "catalog",
-        "spritePath": "neck/gem/princess/male/spellcast/yellow.png"
-      },
-      "supportedAnimations": [
-        "spellcast",
-        "thrust",
-        "walk",
-        "slash",
-        "shoot",
-        "hurt",
+	  ]
+	},
+	{
+	  "itemId": "neck_gem_princess",
+	  "name": "Princess cut Gem (yellow)",
+	  "variant": "yellow",
+	  "recolors": null,
+	  "zPos": 81,
+	  "layerNum": 1,
+	  "yPos": 0,
+	  "needsRecolor": false,
+	  "source": {
+		"kind": "catalog",
+		"spritePath": "neck/gem/princess/male/spellcast/yellow.png"
+	  },
+	  "supportedAnimations": [
+		"spellcast",
+		"thrust",
+		"walk",
+		"slash",
+		"shoot",
+		"hurt",
         "idle"
-      ]
-    },
-    {
-      "itemId": "cape_tattered",
-      "name": "Tattered (white)",
-      "variant": "",
-      "recolors": {
-        "cape": "white"
-      },
-      "zPos": 85,
-      "layerNum": 1,
-      "yPos": 0,
-      "needsRecolor": false,
-      "source": {
-        "kind": "catalog",
-        "spritePath": "cape/tattered/fg/spellcast.png"
-      },
-      "supportedAnimations": [
-        "spellcast",
-        "thrust",
-        "walk",
-        "slash",
-        "shoot",
-        "hurt",
-        "climb",
+	  ]
+	},
+	{
+	  "itemId": "cape_tattered",
+	  "name": "Tattered (white)",
+	  "variant": "",
+	  "recolors": {
+		"cape": "white"
+	  },
+	  "zPos": 85,
+	  "layerNum": 1,
+	  "yPos": 0,
+	  "needsRecolor": false,
+	  "source": {
+		"kind": "catalog",
+		"spritePath": "cape/tattered/fg/spellcast.png"
+	  },
+	  "supportedAnimations": [
+		"spellcast",
+		"thrust",
+		"walk",
+		"slash",
+		"shoot",
+		"hurt",
+		"climb",
         "idle"
-      ]
-    },
-    {
-      "itemId": "cape_trim",
-      "name": "Cape Trim (yellow)",
-      "variant": "",
-      "recolors": {
-        "cape_trim": "yellow"
-      },
-      "zPos": 90,
-      "layerNum": 1,
-      "yPos": 0,
-      "needsRecolor": false,
-      "source": {
-        "kind": "catalog",
-        "spritePath": "cape/trim/spellcast.png"
-      },
-      "supportedAnimations": [
-        "spellcast",
-        "thrust",
-        "walk",
-        "slash",
-        "shoot",
-        "hurt",
-        "climb",
+	  ]
+	},
+	{
+	  "itemId": "cape_trim",
+	  "name": "Cape Trim (yellow)",
+	  "variant": "",
+	  "recolors": {
+		"cape_trim": "yellow"
+	  },
+	  "zPos": 90,
+	  "layerNum": 1,
+	  "yPos": 0,
+	  "needsRecolor": false,
+	  "source": {
+		"kind": "catalog",
+		"spritePath": "cape/trim/spellcast.png"
+	  },
+	  "supportedAnimations": [
+		"spellcast",
+		"thrust",
+		"walk",
+		"slash",
+		"shoot",
+		"hurt",
+		"climb",
         "idle"
-      ]
-    },
-    {
-      "itemId": "face_neutral",
-      "name": "Neutral (lpcr ice)",
-      "variant": "",
-      "recolors": {
-        "expression": "all.lpcr.ice"
-      },
-      "zPos": 101,
-      "layerNum": 1,
-      "yPos": 0,
-      "needsRecolor": false,
-      "source": {
-        "kind": "catalog",
-        "spritePath": "head/faces/${head}/neutral/spellcast.png"
-      },
-      "supportedAnimations": [
-        "spellcast",
-        "thrust",
-        "walk",
-        "slash",
-        "shoot",
-        "idle",
-        "jump",
-        "sit",
-        "emote",
-        "run",
-        "combat_idle",
-        "backslash",
+	  ]
+	},
+	{
+	  "itemId": "face_neutral",
+	  "name": "Neutral (lpcr ice)",
+	  "variant": "",
+	  "recolors": {
+		"expression": "all.lpcr.ice"
+	  },
+	  "zPos": 101,
+	  "layerNum": 1,
+	  "yPos": 0,
+	  "needsRecolor": false,
+	  "source": {
+		"kind": "catalog",
+		"spritePath": "head/faces/${head}/neutral/spellcast.png"
+	  },
+	  "supportedAnimations": [
+		"spellcast",
+		"thrust",
+		"walk",
+		"slash",
+		"shoot",
+		"idle",
+		"jump",
+		"sit",
+		"emote",
+		"run",
+		"combat_idle",
+		"backslash",
         "halfslash"
-      ]
-    },
-    {
-      "itemId": "hat_hood_cloth",
-      "name": "Hood (white)",
-      "variant": "",
-      "recolors": {
-        "hat": "white"
-      },
-      "zPos": 130,
-      "layerNum": 1,
-      "yPos": 0,
-      "needsRecolor": false,
-      "source": {
-        "kind": "catalog",
-        "spritePath": "hat/cloth/hood/adult/spellcast.png"
-      },
-      "supportedAnimations": [
-        "spellcast",
-        "thrust",
-        "walk",
-        "slash",
-        "shoot",
-        "hurt",
-        "climb",
-        "idle",
-        "jump",
-        "sit",
-        "emote",
-        "run",
-        "combat_idle",
-        "backslash",
+	  ]
+	},
+	{
+	  "itemId": "hat_hood_cloth",
+	  "name": "Hood (white)",
+	  "variant": "",
+	  "recolors": {
+		"hat": "white"
+	  },
+	  "zPos": 130,
+	  "layerNum": 1,
+	  "yPos": 0,
+	  "needsRecolor": false,
+	  "source": {
+		"kind": "catalog",
+		"spritePath": "hat/cloth/hood/adult/spellcast.png"
+	  },
+	  "supportedAnimations": [
+		"spellcast",
+		"thrust",
+		"walk",
+		"slash",
+		"shoot",
+		"hurt",
+		"climb",
+		"idle",
+		"jump",
+		"sit",
+		"emote",
+		"run",
+		"combat_idle",
+		"backslash",
         "halfslash"
-      ]
-    },
-    {
-      "itemId": "hat_accessory_crest_centurion",
-      "name": "Centurion Crest (gold)",
-      "variant": "",
-      "recolors": {
-        "accessory": "gold"
-      },
-      "zPos": 139,
-      "layerNum": 1,
-      "yPos": 0,
-      "needsRecolor": false,
-      "source": {
-        "kind": "catalog",
-        "spritePath": "hat/accessory/crest_centurion/adult/spellcast.png"
-      },
-      "supportedAnimations": [
-        "spellcast",
-        "thrust",
-        "walk",
-        "slash",
-        "shoot",
-        "hurt",
-        "climb",
-        "idle",
-        "jump",
-        "sit",
-        "emote",
-        "run",
-        "combat_idle",
-        "backslash",
+	  ]
+	},
+	{
+	  "itemId": "hat_accessory_crest_centurion",
+	  "name": "Centurion Crest (gold)",
+	  "variant": "",
+	  "recolors": {
+		"accessory": "gold"
+	  },
+	  "zPos": 139,
+	  "layerNum": 1,
+	  "yPos": 0,
+	  "needsRecolor": false,
+	  "source": {
+		"kind": "catalog",
+		"spritePath": "hat/accessory/crest_centurion/adult/spellcast.png"
+	  },
+	  "supportedAnimations": [
+		"spellcast",
+		"thrust",
+		"walk",
+		"slash",
+		"shoot",
+		"hurt",
+		"climb",
+		"idle",
+		"jump",
+		"sit",
+		"emote",
+		"run",
+		"combat_idle",
+		"backslash",
         "halfslash"
-      ]
-    }
+	  ]
+	}
   ],
   "credits": [
-    {
-      "fileName": "head/faces/${head}/neutral/walk.png",
-      "file": "head/faces",
-      "notes": "Original by Redshrike, Expressions by ElizaWy, mapped to all frames by JaidynReiman",
-      "authors": [
-        "JaidynReiman",
-        "ElizaWy",
+	{
+	  "fileName": "head/faces/${head}/neutral/walk.png",
+	  "file": "head/faces",
+	  "notes": "Original by Redshrike, Expressions by ElizaWy, mapped to all frames by JaidynReiman",
+	  "authors": [
+		"JaidynReiman",
+		"ElizaWy",
         "Stephen Challener (Redshrike)"
-      ],
-      "licenses": [
+	  ],
+	  "licenses": [
         "OGA-BY 3.0"
-      ],
-      "urls": [
-        "https://github.com/ElizaWy/LPC/tree/main/Characters/Head",
+	  ],
+	  "urls": [
+		"https://github.com/ElizaWy/LPC/tree/main/Characters/Head",
         "https://opengameart.org/content/ulpc-expanded-expressions"
-      ]
-    },
-    {
-      "fileName": "hat/cloth/hood/adult/walk.png",
-      "file": "hat/cloth/hood",
-      "notes": "Brown hood by Wulax, original black/white recolors by ??, mapped to idle/run/jump/revised combat by JaidynReiman, along with additional recolors.",
-      "authors": [
-        "Johannes Sjölund (wulax)",
+	  ]
+	},
+	{
+	  "fileName": "hat/cloth/hood/adult/walk.png",
+	  "file": "hat/cloth/hood",
+	  "notes": "Brown hood by Wulax, original black/white recolors by ??, mapped to idle/run/jump/revised combat by JaidynReiman, along with additional recolors.",
+	  "authors": [
+		"Johannes Sjölund (wulax)",
         "JaidynReiman"
-      ],
-      "licenses": [
-        "OGA-BY 3.0",
-        "CC-BY-SA 3.0",
+	  ],
+	  "licenses": [
+		"OGA-BY 3.0",
+		"CC-BY-SA 3.0",
         "GPL 3.0"
-      ],
-      "urls": [
-        "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites",
+	  ],
+	  "urls": [
+		"https://opengameart.org/content/lpc-medieval-fantasy-character-sprites",
         "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
-      ]
-    },
-    {
-      "fileName": "cape/trim/walk.png",
-      "file": "cape/trim",
-      "notes": "isolated stripe from cape_trimmed, adapted to v3 bases by bluecarrot16",
-      "authors": [
-        "bluecarrot16",
+	  ]
+	},
+	{
+	  "fileName": "cape/trim/walk.png",
+	  "file": "cape/trim",
+	  "notes": "isolated stripe from cape_trimmed, adapted to v3 bases by bluecarrot16",
+	  "authors": [
+		"bluecarrot16",
         "JaidynReiman"
-      ],
-      "licenses": [
-        "OGA-BY 3.0",
-        "CC-BY-SA 3.0",
+	  ],
+	  "licenses": [
+		"OGA-BY 3.0",
+		"CC-BY-SA 3.0",
         "GPL 3.0"
-      ],
-      "urls": [
-        "https://opengameart.org/content/lpc-curly-hair-elven-ears-white-cape-with-blue-trim-and-more",
+	  ],
+	  "urls": [
+		"https://opengameart.org/content/lpc-curly-hair-elven-ears-white-cape-with-blue-trim-and-more",
         "http://opengameart.org/content/lpc-clothing-updates"
-      ]
-    },
-    {
-      "fileName": "cape/tattered/fg/walk.png",
-      "file": "cape/tattered/fg",
-      "notes": "",
-      "authors": [
-        "Nila122",
+	  ]
+	},
+	{
+	  "fileName": "cape/tattered/fg/walk.png",
+	  "file": "cape/tattered/fg",
+	  "notes": "",
+	  "authors": [
+		"Nila122",
         "JaidynReiman"
-      ],
-      "licenses": [
-        "OGA-BY 3.0",
-        "CC-BY-SA 3.0",
+	  ],
+	  "licenses": [
+		"OGA-BY 3.0",
+		"CC-BY-SA 3.0",
         "GPL 3.0"
-      ],
-      "urls": [
-        "https://opengameart.org/content/lpc-curly-hair-elven-ears-white-cape-with-blue-trim-and-more",
+	  ],
+	  "urls": [
+		"https://opengameart.org/content/lpc-curly-hair-elven-ears-white-cape-with-blue-trim-and-more",
         "https://opengameart.org/content/lpc-roman-armor"
-      ]
-    },
-    {
-      "fileName": "cape/tattered/bg/walk.png",
-      "file": "cape/tattered/bg",
-      "notes": "",
-      "authors": [
-        "Nila122",
+	  ]
+	},
+	{
+	  "fileName": "cape/tattered/bg/walk.png",
+	  "file": "cape/tattered/bg",
+	  "notes": "",
+	  "authors": [
+		"Nila122",
         "JaidynReiman"
-      ],
-      "licenses": [
-        "OGA-BY 3.0",
-        "CC-BY-SA 3.0",
+	  ],
+	  "licenses": [
+		"OGA-BY 3.0",
+		"CC-BY-SA 3.0",
         "GPL 3.0"
-      ],
-      "urls": [
-        "https://opengameart.org/content/lpc-curly-hair-elven-ears-white-cape-with-blue-trim-and-more",
+	  ],
+	  "urls": [
+		"https://opengameart.org/content/lpc-curly-hair-elven-ears-white-cape-with-blue-trim-and-more",
         "https://opengameart.org/content/lpc-roman-armor"
-      ]
-    },
-    {
-      "fileName": "torso/jacket/collared/male/walk/white.png",
-      "file": "torso/jacket/collared",
-      "notes": "",
-      "authors": [
+	  ]
+	},
+	{
+	  "fileName": "torso/jacket/collared/male/walk/white.png",
+	  "file": "torso/jacket/collared",
+	  "notes": "",
+	  "authors": [
         "bluecarrot16"
-      ],
-      "licenses": [
-        "CC-BY-SA 3.0",
+	  ],
+	  "licenses": [
+		"CC-BY-SA 3.0",
         "GPL 3.0"
-      ],
-      "urls": [
-        "https://opengameart.org/content/lpc-gentleman",
+	  ],
+	  "urls": [
+		"https://opengameart.org/content/lpc-gentleman",
         "https://opengameart.org/content/lpc-pirates"
-      ]
-    },
-    {
-      "fileName": "arms/bracers/male/walk.png",
-      "file": "arms/bracers",
-      "notes": "original by wulax, adjustments by Makrohn, climb/emote/jump/sit/run by JaidynReiman",
-      "authors": [
-        "Matthew Krohn (makrohn)",
-        "Johannes Sjölund (wulax)",
+	  ]
+	},
+	{
+	  "fileName": "arms/bracers/male/walk.png",
+	  "file": "arms/bracers",
+	  "notes": "original by wulax, adjustments by Makrohn, climb/emote/jump/sit/run by JaidynReiman",
+	  "authors": [
+		"Matthew Krohn (makrohn)",
+		"Johannes Sjölund (wulax)",
         "JaidynReiman"
-      ],
-      "licenses": [
-        "OGA-BY 3.0",
-        "CC-BY-SA 3.0",
+	  ],
+	  "licenses": [
+		"OGA-BY 3.0",
+		"CC-BY-SA 3.0",
         "GPL 3.0"
-      ],
-      "urls": [
+	  ],
+	  "urls": [
         "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites"
-      ]
-    },
-    {
-      "fileName": "shoulders/mantal/male/walk.png",
-      "file": "shoulders/mantal",
-      "notes": "Original by bluecarrot16, climb/jump/sit/emote/run by JaidynReiman",
-      "authors": [
-        "bluecarrot16",
+	  ]
+	},
+	{
+	  "fileName": "shoulders/mantal/male/walk.png",
+	  "file": "shoulders/mantal",
+	  "notes": "Original by bluecarrot16, climb/jump/sit/emote/run by JaidynReiman",
+	  "authors": [
+		"bluecarrot16",
         "JaidynReiman"
-      ],
-      "licenses": [
-        "OGA-BY 3.0",
+	  ],
+	  "licenses": [
+		"OGA-BY 3.0",
         "GPL 3.0"
-      ],
-      "urls": [
+	  ],
+	  "urls": [
         "https://opengameart.org/content/lpc-pirates"
-      ]
-    },
-    {
-      "fileName": "neck/gem/princess/male/walk/yellow.png",
-      "file": "neck/gem",
-      "notes": "",
-      "authors": [
+	  ]
+	},
+	{
+	  "fileName": "neck/gem/princess/male/walk/yellow.png",
+	  "file": "neck/gem",
+	  "notes": "",
+	  "authors": [
         "bluecarrot16"
-      ],
-      "licenses": [
+	  ],
+	  "licenses": [
         "CC0"
-      ],
-      "urls": [
+	  ],
+	  "urls": [
         "https://opengameart.org/content/lpc-jewelry"
-      ]
-    },
-    {
-      "fileName": "hat/accessory/crest_centurion/adult/walk.png",
-      "file": "hat/accessory/crest_centurion",
-      "notes": "",
-      "authors": [
-        "bluecarrot16",
+	  ]
+	},
+	{
+	  "fileName": "hat/accessory/crest_centurion/adult/walk.png",
+	  "file": "hat/accessory/crest_centurion",
+	  "notes": "",
+	  "authors": [
+		"bluecarrot16",
         "DCSS authors"
-      ],
-      "licenses": [
+	  ],
+	  "licenses": [
         "CC0"
-      ],
-      "urls": [
-        "http://opengameart.org/content/dungeon-crawl-32x32-tiles",
-        "https://opengameart.org/content/cc0-headgear-icons",
-        "https://opengameart.org/content/lpc-helmets-mega-pack",
+	  ],
+	  "urls": [
+		"http://opengameart.org/content/dungeon-crawl-32x32-tiles",
+		"https://opengameart.org/content/cc0-headgear-icons",
+		"https://opengameart.org/content/lpc-helmets-mega-pack",
         "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
-      ]
-    },
-    {
-      "fileName": "legs/skirts/plain/male/walk.png",
-      "file": "legs/skirts/plain",
-      "notes": "original by wulax, edited for female base by pvigier, edited for v3 base by bluecarrot16, idle & sit by Ahmad3366, color reduced & female sit/emote by JaidynReiman",
-      "authors": [
-        "bluecarrot16",
-        "Pierre Vigier (pvigier)",
-        "Johannes Sjölund (wulax)",
-        "Ahmad3366",
+	  ]
+	},
+	{
+	  "fileName": "legs/skirts/plain/male/walk.png",
+	  "file": "legs/skirts/plain",
+	  "notes": "original by wulax, edited for female base by pvigier, edited for v3 base by bluecarrot16, idle & sit by Ahmad3366, color reduced & female sit/emote by JaidynReiman",
+	  "authors": [
+		"bluecarrot16",
+		"Pierre Vigier (pvigier)",
+		"Johannes Sjölund (wulax)",
+		"Ahmad3366",
         "JaidynReiman"
-      ],
-      "licenses": [
-        "OGA-BY 3.0",
-        "CC-BY-SA 3.0",
+	  ],
+	  "licenses": [
+		"OGA-BY 3.0",
+		"CC-BY-SA 3.0",
         "GPL 3.0"
-      ],
-      "urls": [
+	  ],
+	  "urls": [
         "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites"
-      ]
-    }
+	  ]
+	}
   ]
 }

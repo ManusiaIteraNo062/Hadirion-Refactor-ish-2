@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cocy70gi17ewr"]
+
+[ext_resource type="Script" uid="uid://250yugq82eea" path="res://bgm.gd" id="1_l7bcd"]
+
+[node name="Bgm" type="Node" unique_id=347488035]
+script = ExtResource("1_l7bcd")

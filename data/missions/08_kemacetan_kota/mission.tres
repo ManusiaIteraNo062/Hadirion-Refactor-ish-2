@@ -1,9 +1,10 @@
-[gd_resource type="Resource" script_class="Mission" format=3]
+[gd_resource type="Resource" script_class="Mission" format=3 uid="uid://bkopefwue6iyd"]
 
-[ext_resource type="Script" path="res://scripts/data/mission.gd" id="1_m"]
-[ext_resource type="Script" path="res://scripts/data/enemy_wave.gd" id="2_wave"]
-[ext_resource type="Script" path="res://scripts/data/enemy_type.gd" id="3_et"]
-[ext_resource type="Resource" path="res://data/enemies/hpa_dawnbreak.tres" id="e_hpa_dawnbreak"]
+[ext_resource type="Script" uid="uid://cd30y8g6s1d4k" path="res://scripts/data/mission.gd" id="1_m"]
+[ext_resource type="Texture2D" uid="uid://g6ccfpth8q3n" path="res://assets/backgrounds/battle/dawnbreak.png" id="1_yucoy"]
+[ext_resource type="Script" uid="uid://bcxtmw0u46nsa" path="res://scripts/data/enemy_wave.gd" id="2_wave"]
+[ext_resource type="Script" uid="uid://cmesy5kbcm4bm" path="res://scripts/data/enemy_type.gd" id="3_et"]
+[ext_resource type="Resource" uid="uid://beldexkxv26np" path="res://data/enemies/hpa_dawnbreak.tres" id="e_hpa_dawnbreak"]
 
 [sub_resource type="Resource" id="Wave_0"]
 script = ExtResource("2_wave")
@@ -18,4 +19,5 @@ summary = "Api dan Sulfur yang pekat di udara"
 chapter_label = "Misi 8"
 location = "BANDAR LAMPUNG, LAMPUNG"
 fragment_reward = 250
+battle_background = ExtResource("1_yucoy")
 waves = Array[ExtResource("2_wave")]([SubResource("Wave_0")])

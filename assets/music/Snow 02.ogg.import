@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://o2gxmygsrqb6"
+path="res://.godot/imported/Snow 02.ogg-ed01879fa67a0829f20e5095a305891e.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/music/Snow 02.ogg"
+dest_files=["res://.godot/imported/Snow 02.ogg-ed01879fa67a0829f20e5095a305891e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

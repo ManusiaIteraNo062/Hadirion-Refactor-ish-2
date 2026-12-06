@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ufn5cquibn4x"
+path="res://.godot/imported/The Promise.ogg-4bd5d6b0ec386017473ada8a3855fb39.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/music/The Promise.ogg"
+dest_files=["res://.godot/imported/The Promise.ogg-4bd5d6b0ec386017473ada8a3855fb39.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
